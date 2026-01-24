@@ -6,9 +6,7 @@ import com.company.oop.logistics.models.enums.City;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public interface RouteCalculator {
-
-    int getDistance(City from, City to);
+public interface RouteCalculator  {
 
     int calculateDurationMinutes(int distance);
 
