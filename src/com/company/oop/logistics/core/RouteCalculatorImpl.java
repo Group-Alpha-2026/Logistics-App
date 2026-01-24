@@ -11,6 +11,7 @@ import java.util.*;
 public class RouteCalculatorImpl implements RouteCalculator {
     private static final String ERROR_INVALID_ROUTE = "The route must go through at least two cities.";
     private static final int AVERAGE_SPEED = 87;
+
     private final DistanceRepository distanceRepository;
 
     public RouteCalculatorImpl(DistanceRepository distanceRepository) {
@@ -47,7 +48,7 @@ public class RouteCalculatorImpl implements RouteCalculator {
         routeTimeline.add(new RouteStop(route.get(0), departureTime));
 
         for (int i = 1; i < route.size(); i++) {
-            int distance =  distanceRepository.getDistance(route.get(i - 1), route.get(i));
+            int distance = distanceRepository.getDistance(route.get(i - 1), route.get(i));
             int duration = calculateDurationMinutes(distance);
             RouteStop previousStop = routeTimeline.get(i - 1);
             LocalDateTime arrivalTime = previousStop.getArrivalTime().plusMinutes(duration);
@@ -58,6 +59,20 @@ public class RouteCalculatorImpl implements RouteCalculator {
         return routeTimeline;
     }
 
+    // Covers Use Case #3 to return expected current stop based on the time of the day.
+    @Override
+    public RouteStop findCurrentStop(List<RouteStop> timeline, LocalDateTime now) {
+        for (int i = timeline.size() - 1; i >= 0; i--) {
+            RouteStop tempStop = timeline.get(i);
+            if (!now.isBefore(tempStop.getArrivalTime())) {
+                return tempStop;
+            }
+        }
+
+        return timeline.get(0);
+    }
+
+
     private void validateRoute(List<City> route) {
         if (route == null) {
             throw new IllegalArgumentException(ERROR_INVALID_ROUTE);
@@ -67,3 +82,4 @@ public class RouteCalculatorImpl implements RouteCalculator {
         }
     }
 }
+

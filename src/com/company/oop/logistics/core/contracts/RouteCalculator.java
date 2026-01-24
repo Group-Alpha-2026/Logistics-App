@@ -14,4 +14,5 @@ public interface RouteCalculator  {
 
     List<RouteStop> calculateTimeline(List<City> route, LocalDateTime departureTime);
 
+    RouteStop findCurrentStop(List<RouteStop> timeline, LocalDateTime now);
 }
