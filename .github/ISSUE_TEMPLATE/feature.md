@@ -2,7 +2,7 @@
 name: Feature
 about: Add a feature for the project
 title: "[FEATURE]"
-labels: bug, feature
+labels: feature
 assignees: ''
 
 ---
