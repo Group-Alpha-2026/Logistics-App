@@ -2,7 +2,7 @@
 name: Bug
 about: Create bug that needs to be fixed
 title: "[BUG]"
-labels: bug, feature
+labels: bug
 assignees: ''
 
 ---
