@@ -10,7 +10,6 @@ assignees: ''
 ### 📊 Task Metadata
 - **Size:** [Large / Medium / Small]
 - **Priority:** [Must / Should / Could]
-- **Owner:** @username
 
 ### 📋 Scope of Work
 **Describe the task to be completed.**
@@ -21,8 +20,3 @@ A clear and concise description of the work (e.g., "Refactor the DistanceMatrix 
 - [ ] Logic implemented/updated.
 - [ ] Code follows formatting guidelines.
 - [ ] Documentation updated (if applicable).
-- [ ] Verified by [Team Member Name].
-
-### 🔗 Related Features/Use Cases
-Does this task support a specific Use Case or Feature Issue? 
-(e.g., "Supports Feature #12 - Bulk Assignment Logic")
