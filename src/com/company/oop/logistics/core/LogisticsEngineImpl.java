@@ -6,8 +6,10 @@ import com.company.oop.logistics.core.contracts.Engine;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class LogisticsEngineImpl implements Engine {
 
@@ -70,11 +72,8 @@ public class LogisticsEngineImpl implements Engine {
     private List<String> extractCommandParameters(String input){
 
         String[] commandParts = input.split(" ");
-        List<String> parameters = new ArrayList<>();
-        for (int i = 1; i < commandParts.length; i++) {
-            parameters.add(commandParts[i]);
-        }
-        return parameters;
+
+        return new ArrayList<>(Arrays.asList(commandParts).subList(1, commandParts.length));
     }
 
 }
