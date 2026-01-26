@@ -41,11 +41,7 @@ public class LogisticsEngineImpl implements Engine {
                 processCommand(input);
             }
         }catch (Exception e){
-            if (e.getMessage() != null && !e.getMessage().isEmpty()){
-                System.out.println(e.getMessage());
-            }else {
-                System.out.println(e.getMessage());
-            }
+            System.out.println(e.getMessage());
 
         }
     }
