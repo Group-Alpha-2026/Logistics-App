@@ -1,0 +1,38 @@
+package com.company.oop.logistics.models.contracts;
+
+import com.company.oop.logistics.models.DeliveryHubImpl;
+import com.company.oop.logistics.models.PackageImpl;
+import com.company.oop.logistics.models.VehicleImpl;
+import com.company.oop.logistics.models.enums.LocationName;
+import com.company.oop.logistics.models.enums.RouteStatus;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+public interface Route extends Identifiable{
+
+    List<LocationName> getStops();
+
+    LocalDateTime getDepartureTime();
+
+    DeliveryHubImpl getExpectedCurrentStop(LocalDateTime timeOfDay);
+
+    RouteStatus getStatus();
+
+    void setStatus(RouteStatus status);
+
+    double getDeliveryWeight();
+
+    VehicleImpl getVehicle();
+
+    void setVehicle(VehicleImpl vehicle);
+
+    int getTotalDistance();
+
+    List<PackageImpl> getPackages();
+
+    void assignPackageToRoute(PackageImpl p);
+
+    void deliverPackage(PackageImpl p);
+
+}
