@@ -4,12 +4,14 @@ import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.CommandFactory;
 import com.company.oop.logistics.core.contracts.Engine;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
+import com.company.oop.logistics.core.contracts.VehicleRepository;
+import com.company.oop.logistics.core.repositories.LogisticsRepositoryImpl;
+import com.company.oop.logistics.core.repositories.VehicleRepositoryImpl;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
-import java.util.stream.Collectors;
 
 public class LogisticsEngineImpl implements Engine {
 
@@ -18,20 +20,25 @@ public class LogisticsEngineImpl implements Engine {
 
     private final CommandFactory commandFactory;
     private final LogisticsRepository logisticsRepository;
+    private final VehicleRepository vehicleRepository;
 
 
     public LogisticsEngineImpl(){
 
         this.commandFactory =new CommandFactoryImpl();
         this.logisticsRepository = new LogisticsRepositoryImpl();
+        this.vehicleRepository = new VehicleRepositoryImpl();
     }
 
 
     @Override
     public void start() {
         Scanner scanner = new Scanner(System.in);
-        try {
-            while(true) {
+        while(true) {
+
+
+            try {
+
                 String input = scanner.nextLine();
                 if (input.isBlank()) {
                     System.out.println(EMPTY_COMMAND_ERROR);
@@ -41,10 +48,10 @@ public class LogisticsEngineImpl implements Engine {
                     break;
                 }
                 processCommand(input);
-            }
-        }catch (Exception e){
-            System.out.println(e.getMessage());
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
 
+            }
         }
     }
 
@@ -56,7 +63,7 @@ public class LogisticsEngineImpl implements Engine {
     private void processCommand(String input){
 
         String commandName = extractCommandName(input);
-        Command command = commandFactory.createCommandFactoryFromCommandName(commandName, logisticsRepository);
+        Command command = commandFactory.createCommandFactoryFromCommandName(commandName, logisticsRepository, vehicleRepository);
         List<String> parameters = extractCommandParameters(input);
         String executeResult = command.execute(parameters);
         System.out.println(executeResult);

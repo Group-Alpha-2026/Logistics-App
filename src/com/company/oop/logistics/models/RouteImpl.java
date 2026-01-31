@@ -12,7 +12,7 @@ import java.util.List;
 
 public class RouteImpl implements Route {
 
-    private final String id;
+    private final int id;
     private final List<LocationName> stops;
     private final LocalDateTime departureTime;
     private final List<PackageImpl> packages;
@@ -21,7 +21,7 @@ public class RouteImpl implements Route {
     private int totalDistance;
     private RouteStatus status;
 
-    public RouteImpl(String id, List<LocationName> stops, LocalDateTime departureTime) {
+    public RouteImpl(int id, List<LocationName> stops, LocalDateTime departureTime) {
         this.id = id;
         this.stops = stops;
         this.departureTime = departureTime;
@@ -32,7 +32,7 @@ public class RouteImpl implements Route {
     }
 
     @Override
-    public String getId() {
+    public int getId() {
         return id;
     }
 

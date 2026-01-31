@@ -1,4 +1,4 @@
-package com.company.oop.logistics.core;
+package com.company.oop.logistics.core.repositories;
 
 import com.company.oop.logistics.core.contracts.DistanceRepository;
 import com.company.oop.logistics.models.enums.City;

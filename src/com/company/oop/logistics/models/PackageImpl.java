@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 public class PackageImpl implements Package {
 
-    private final String id;
+    private final int id;
     private final LocationName startLocationName;
     private final LocationName endLocationName;
     private final double weight;
@@ -16,7 +16,7 @@ public class PackageImpl implements Package {
     private PackageStatus status;
     private LocalDateTime expectedArrivalTime;
 
-    public PackageImpl(String id, LocationName startLocationName, LocationName endLocationName, int weight, String contactInformation) {
+    public PackageImpl(int id, LocationName startLocationName, LocationName endLocationName, int weight, String contactInformation) {
         this.id = id;
         this.startLocationName = startLocationName;
         this.endLocationName = endLocationName;
@@ -26,7 +26,7 @@ public class PackageImpl implements Package {
     }
 
     @Override
-    public String getId() {
+    public int getId() {
         return id;
     }
 
@@ -85,7 +85,7 @@ public class PackageImpl implements Package {
     @Override
     public String toString() {
 
-        StringBuilder result = new StringBuilder(String.format("Package ID %s%n" +
+        StringBuilder result = new StringBuilder(String.format("Package ID %d%n" +
                 "- Start location: %s%n" +
                 "- Destination: %s%n" +
                 "- Weight: %.3f%n" +

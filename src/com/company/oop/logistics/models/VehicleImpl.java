@@ -6,13 +6,13 @@ import com.company.oop.logistics.models.enums.VehicleStatus;
 
 public class VehicleImpl implements Vehicle {
 
-    private final String id;
+    private final int id;
     private final VehicleName name;
     private final int capacity;
     private final int maxRange;
     private VehicleStatus status;
 
-    public VehicleImpl(String id, VehicleName name, int capacity, int maxRange) {
+    public VehicleImpl(int id, VehicleName name, int capacity, int maxRange) {
         this.id = id;
         this.name = name;
         this.capacity = capacity;
@@ -21,7 +21,7 @@ public class VehicleImpl implements Vehicle {
     }
 
     @Override
-    public String getId() {
+    public int getId() {
         return id;
     }
 
@@ -52,7 +52,7 @@ public class VehicleImpl implements Vehicle {
 
     @Override
     public String toString() {
-        StringBuilder result = new StringBuilder(String.format("Vehicle ID %s%n" +
+        StringBuilder result = new StringBuilder(String.format("Vehicle ID %d%n" +
                         "- Vehicle name: %s%n" +
                         "- Capacity: %d%n" +
                         "- Max Range (km): %d%n" +

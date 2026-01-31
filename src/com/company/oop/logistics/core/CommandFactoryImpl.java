@@ -1,9 +1,18 @@
 package com.company.oop.logistics.core;
 
 import com.company.oop.logistics.commands.contracts.Command;
+import com.company.oop.logistics.commands.creation.CreateDeliveryPackageCommand;
+import com.company.oop.logistics.commands.creation.CreateDeliveryRouteCommand;
 import com.company.oop.logistics.commands.enums.CommandType;
+import com.company.oop.logistics.commands.search.SearchRouteCommand;
+import com.company.oop.logistics.commands.update.UpdateDeliveryRouteCommand;
+import com.company.oop.logistics.commands.view.ViewDeliveryPackagesCommand;
+import com.company.oop.logistics.commands.view.ViewRoutesCommand;
+import com.company.oop.logistics.commands.view.ViewTrucksCommand;
+import com.company.oop.logistics.commands.view.ViewUnsignedPackagesCommand;
 import com.company.oop.logistics.core.contracts.CommandFactory;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
+import com.company.oop.logistics.core.contracts.VehicleRepository;
 import com.company.oop.logistics.utils.ParsingHelpers;
 
 public class CommandFactoryImpl implements CommandFactory {
@@ -12,18 +21,26 @@ public class CommandFactoryImpl implements CommandFactory {
 
 
     @Override
-    public Command createCommandFactoryFromCommandName(String commandAsAString, LogisticsRepository logisticsRepository) {
+    public Command createCommandFactoryFromCommandName(String commandAsAString, LogisticsRepository logisticsRepository, VehicleRepository vehicleRepository) {
         CommandType commandType = ParsingHelpers.tryParseEnum(commandAsAString, CommandType.class, String.format(INVALID_COMMAND_ERROR, commandAsAString));
 
         switch (commandType) {
             case CREATEDELIVERYPACKAGE:
+                return new CreateDeliveryPackageCommand(logisticsRepository);
             case CREATEDELIVERYROUTE:
+                return new CreateDeliveryRouteCommand(logisticsRepository);
             case SEARCHROUTE:
+                return new SearchRouteCommand(logisticsRepository);
             case UPDATEDELIVERYROUTE:
+                return new UpdateDeliveryRouteCommand(logisticsRepository);
             case VIEWROUTES:
+                return new ViewRoutesCommand(logisticsRepository);
             case VIEWPACKAGES:
+                return new ViewDeliveryPackagesCommand(logisticsRepository);
             case VIEWTRUCKS:
-                throw new RuntimeException("Not implemented yet!");
+                return new ViewTrucksCommand(vehicleRepository);
+            case VIEWUNUSSIGNEDPACKAGES:
+                return new ViewUnsignedPackagesCommand(logisticsRepository);
             default:
                 throw new IllegalArgumentException(String.format(INVALID_COMMAND_ERROR, commandAsAString));
         }
