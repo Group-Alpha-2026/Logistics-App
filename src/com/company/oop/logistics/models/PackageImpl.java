@@ -1,7 +1,7 @@
 package com.company.oop.logistics.models;
 
 import com.company.oop.logistics.models.contracts.Package;
-import com.company.oop.logistics.models.enums.LocationName;
+import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 
 import java.time.LocalDateTime;
@@ -9,14 +9,14 @@ import java.time.LocalDateTime;
 public class PackageImpl implements Package {
 
     private final int id;
-    private final LocationName startLocationName;
-    private final LocationName endLocationName;
+    private final City startLocationName;
+    private final City endLocationName;
     private final double weight;
     private String contactInformation;
     private PackageStatus status;
     private LocalDateTime expectedArrivalTime;
 
-    public PackageImpl(int id, LocationName startLocationName, LocationName endLocationName, int weight, String contactInformation) {
+    public PackageImpl(int id, City startLocationName, City endLocationName, int weight, String contactInformation) {
         this.id = id;
         this.startLocationName = startLocationName;
         this.endLocationName = endLocationName;
@@ -31,12 +31,12 @@ public class PackageImpl implements Package {
     }
 
     @Override
-    public LocationName getStartLocation() {
+    public City getStartLocation() {
         return startLocationName;
     }
 
     @Override
-    public LocationName getEndLocation() {
+    public City getEndLocation() {
         return endLocationName;
     }
 

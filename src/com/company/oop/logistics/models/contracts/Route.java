@@ -3,7 +3,7 @@ package com.company.oop.logistics.models.contracts;
 import com.company.oop.logistics.models.DeliveryHubImpl;
 import com.company.oop.logistics.models.PackageImpl;
 import com.company.oop.logistics.models.VehicleImpl;
-import com.company.oop.logistics.models.enums.LocationName;
+import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.RouteStatus;
 
 import java.time.LocalDateTime;
@@ -11,7 +11,7 @@ import java.util.List;
 
 public interface Route extends Identifiable{
 
-    List<LocationName> getStops();
+    List<City> getStops();
 
     LocalDateTime getDepartureTime();
 

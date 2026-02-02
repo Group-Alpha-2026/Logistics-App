@@ -1,15 +1,15 @@
 package com.company.oop.logistics.models.contracts;
 
-import com.company.oop.logistics.models.enums.LocationName;
+import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 
 import java.time.LocalDateTime;
 
 public interface Package extends Identifiable{
 
-    LocationName getStartLocation();
+    City getStartLocation();
 
-    LocationName getEndLocation();
+    City getEndLocation();
 
     double getWeight();
 

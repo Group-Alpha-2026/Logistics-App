@@ -10,4 +10,5 @@ public class Main {
      static void sort(List<String> list, Comparator<String> comparator) {
         list.sort(comparator);
     }
+
 }

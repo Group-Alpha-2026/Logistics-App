@@ -1,7 +1,7 @@
 package com.company.oop.logistics.models;
 
 import com.company.oop.logistics.models.contracts.Route;
-import com.company.oop.logistics.models.enums.LocationName;
+import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
 import com.company.oop.logistics.models.enums.VehicleStatus;
@@ -13,7 +13,7 @@ import java.util.List;
 public class RouteImpl implements Route {
 
     private final int id;
-    private final List<LocationName> stops;
+    private final List<City> stops;
     private final LocalDateTime departureTime;
     private final List<PackageImpl> packages;
     private double deliveryWeight;
@@ -21,7 +21,7 @@ public class RouteImpl implements Route {
     private int totalDistance;
     private RouteStatus status;
 
-    public RouteImpl(int id, List<LocationName> stops, LocalDateTime departureTime) {
+    public RouteImpl(int id, List<City> stops, LocalDateTime departureTime) {
         this.id = id;
         this.stops = stops;
         this.departureTime = departureTime;
@@ -37,7 +37,7 @@ public class RouteImpl implements Route {
     }
 
     @Override
-    public List<LocationName> getStops() {
+    public List<City> getStops() {
         return stops;
     }
 

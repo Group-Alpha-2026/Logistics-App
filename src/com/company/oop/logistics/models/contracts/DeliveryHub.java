@@ -1,13 +1,13 @@
 package com.company.oop.logistics.models.contracts;
 
 import com.company.oop.logistics.models.PackageImpl;
-import com.company.oop.logistics.models.enums.LocationName;
+import com.company.oop.logistics.models.enums.City;
 
 import java.util.List;
 
 public interface DeliveryHub {
 
-    LocationName getLocationName();
+    City getLocationName();
 
     List<PackageImpl> getPackages();
 
