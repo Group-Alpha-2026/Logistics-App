@@ -1,22 +1,22 @@
 package com.company.oop.logistics.models;
 
-import com.company.oop.logistics.models.enums.LocationName;
+import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class DeliveryHubImpl implements com.company.oop.logistics.models.contracts.DeliveryHub {
-    private final LocationName locationName;
+    private final City locationName;
     private final List<PackageImpl> packages;
 
-    public DeliveryHubImpl(LocationName locationName, List<PackageImpl> packages) {
+    public DeliveryHubImpl(City locationName, List<PackageImpl> packages) {
         this.locationName = locationName;
         this.packages = new ArrayList<>();
     }
 
     @Override
-    public LocationName getLocationName() {
+    public City getLocationName() {
         return locationName;
     }
 

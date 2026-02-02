@@ -4,7 +4,6 @@ import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.models.*;
 import com.company.oop.logistics.models.contracts.Identifiable;
 import com.company.oop.logistics.models.enums.City;
-import com.company.oop.logistics.models.enums.LocationName;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -43,28 +42,28 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     }
 
     @Override
-    public PackageImpl createDeliveryPackage(LocationName startLocationName, LocationName endLocationName, int weight, String contactInformation) {
+    public PackageImpl createDeliveryPackage(City startLocationName, City endLocationName, int weight, String contactInformation) {
         PackageImpl deliveryPackage = new PackageImpl(++nextId, startLocationName, endLocationName, weight, contactInformation);
         unassignedPackages.add(deliveryPackage);
         return deliveryPackage;
     }
 
     @Override
-    public RouteImpl createRoute(List<LocationName> stops, LocalDateTime departureTime) {
+    public RouteImpl createRoute(List<City> stops, LocalDateTime departureTime) {
         RouteImpl route = new RouteImpl(++nextId, stops, departureTime);
         routes.add(route);
         return route;
     }
 
     @Override
-    public DeliveryHubImpl createDeliveryHub(LocationName locationName, List<PackageImpl> packages) {
+    public DeliveryHubImpl createDeliveryHub(City locationName, List<PackageImpl> packages) {
         DeliveryHubImpl deliveryHub = new DeliveryHubImpl(locationName, packages); // Todo ask ?
         return deliveryHub;
     }
 
     @Override
-    public RouteStop createRouteStop(City destination, LocalDateTime arrivalTime) {
-        RouteStop routeStop = new RouteStop(destination, arrivalTime);
+    public RouteStopImpl createRouteStop(City destination, LocalDateTime arrivalTime) {
+        RouteStopImpl routeStop = new RouteStopImpl(destination, arrivalTime);
         return routeStop;
     }
 }

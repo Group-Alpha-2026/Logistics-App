@@ -1,7 +1,7 @@
 package com.company.oop.logistics.core;
 
 import com.company.oop.logistics.core.contracts.DistanceRepository;
-import com.company.oop.logistics.models.RouteStop;
+import com.company.oop.logistics.models.RouteStopImpl;
 import com.company.oop.logistics.core.contracts.RouteCalculator;
 import com.company.oop.logistics.models.enums.City;
 
@@ -40,20 +40,20 @@ public class RouteCalculatorImpl implements RouteCalculator {
     }
 
     @Override
-    public List<RouteStop> calculateTimeline(List<City> route, LocalDateTime departureTime) {
+    public List<RouteStopImpl> calculateTimeline(List<City> route, LocalDateTime departureTime) {
         validateRoute(route);
 
-        List<RouteStop> routeTimeline = new ArrayList<>();
+        List<RouteStopImpl> routeTimeline = new ArrayList<>();
 
-        routeTimeline.add(new RouteStop(route.get(0), departureTime));
+        routeTimeline.add(new RouteStopImpl(route.get(0), departureTime));
 
         for (int i = 1; i < route.size(); i++) {
             int distance = distanceRepository.getDistance(route.get(i - 1), route.get(i));
             int duration = calculateDurationMinutes(distance);
-            RouteStop previousStop = routeTimeline.get(i - 1);
+            RouteStopImpl previousStop = routeTimeline.get(i - 1);
             LocalDateTime arrivalTime = previousStop.getArrivalTime().plusMinutes(duration);
 
-            routeTimeline.add(new RouteStop(route.get(i), arrivalTime));
+            routeTimeline.add(new RouteStopImpl(route.get(i), arrivalTime));
         }
 
         return routeTimeline;
@@ -61,9 +61,9 @@ public class RouteCalculatorImpl implements RouteCalculator {
 
     // Covers Use Case #3 to return expected current stop based on the time of the day.
     @Override
-    public RouteStop findCurrentStop(List<RouteStop> timeline, LocalDateTime now) {
+    public RouteStopImpl findCurrentStop(List<RouteStopImpl> timeline, LocalDateTime now) {
         for (int i = timeline.size() - 1; i >= 0; i--) {
-            RouteStop tempStop = timeline.get(i);
+            RouteStopImpl tempStop = timeline.get(i);
             if (!now.isBefore(tempStop.getArrivalTime())) {
                 return tempStop;
             }
