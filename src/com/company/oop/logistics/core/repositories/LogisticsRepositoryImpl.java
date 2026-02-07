@@ -29,7 +29,7 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     }
 
     @Override
-    public List<RouteImpl> getRouts() {
+    public List<RouteImpl> getRoutes() {
         return new ArrayList<>(routes);
     }
 

@@ -12,7 +12,8 @@ public interface LogisticsRepository {
 
     List<PackageImpl> getUnassignedPackages();
     //List<VehicleImpl> getVehicles();
-    List<RouteImpl> getRouts();
+    List<RouteImpl> getRoutes();
+
 
 
     <T extends Identifiable>T findElementById(List<T> elements, int id); // this finds any type of classes by id which extents the interface Identifiable;
