@@ -1,5 +1,6 @@
 package com.company.oop.logistics.models;
 
+import com.company.oop.logistics.core.RouteCalculatorImpl;
 import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
@@ -80,10 +81,15 @@ public class RouteImpl implements Route {
     }
 
     @Override
-    public DeliveryHubImpl getExpectedCurrentStop(LocalDateTime timeOfDay) {
-        //use findCurrentStop(List<RouteStop> timeline, LocalDateTime now) from core/RouteCalculatorImpl?
+    public RouteStopImpl getExpectedCurrentStop(LocalDateTime timeOfDay) {
 
-        throw new RuntimeException("Need to implement method to get expected current stop based on the time of day.");
+        //TODO use findCurrentStop(List<RouteStop> timeline, LocalDateTime now) from core/RouteCalculatorImpl?
+        //should we make the findCurrentStop method static, so it can be used without a RouteCalculator instance?
+//        List<RouteStopImpl> timeline = calculateTimeline(stops, departureTime);
+
+//        return findCurrentStop(timeline, LocalDateTime.now());
+
+        throw new RuntimeException("need to implement getExpectedCurrentStop in RouteImpl");
     }
 
     @Override
@@ -115,12 +121,16 @@ public class RouteImpl implements Route {
                 p.getEndLocation());
     }
 
+    public void setTotalDistance() {
+        //TODO use calculateTotalDistance from RouteCalculatorImpl
+        //should the moethod be static so we can use it without a RouteCalculator instance?
+    }
+
     @Override
     public String toString() {
         throw new RuntimeException("Need to override toString method for RouteImpl");
 
         //route's stops, delivery weight, expected current stop based on time of day
-        //do we need to print est arrival times or just stops?
 
         //use calculateTimeline(List<City> route, LocalDateTime departureTime) from core/RouteCalculatorImpl??
 
@@ -138,5 +148,6 @@ public class RouteImpl implements Route {
 //        result.append(String.format("%nDelivery weight: %d%nExpected current stop: %s%n----------%n", deliveryWeight, currentStop));
 //
 //        return result.toString();
+
     }
 }
