@@ -59,7 +59,7 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     @Override
     public DeliveryHubImpl createDeliveryHub(LocationName locationName, List<PackageImpl> packages) {
         DeliveryHubImpl deliveryHub = new DeliveryHubImpl(locationName, packages); // Todo ask ?
-        return deliveryHub;
+        return deliveryHub; // load atomatic
     }
 
     @Override

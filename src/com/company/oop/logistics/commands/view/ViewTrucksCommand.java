@@ -1,11 +1,10 @@
 package com.company.oop.logistics.commands.view;
 
 import com.company.oop.logistics.commands.contracts.Command;
-import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.core.contracts.VehicleRepository;
 import com.company.oop.logistics.models.VehicleImpl;
 import com.company.oop.logistics.utils.ListingHelpers;
-import com.company.oop.logistics.utils.ParsingHelpers;
+
 
 import java.util.List;
 import java.util.Map;

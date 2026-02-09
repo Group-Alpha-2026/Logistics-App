@@ -22,7 +22,6 @@ public class LogisticsEngineImpl implements Engine {
     private final LogisticsRepository logisticsRepository;
     private final VehicleRepository vehicleRepository;
 
-
     public LogisticsEngineImpl(){
 
         this.commandFactory =new CommandFactoryImpl();
@@ -30,15 +29,11 @@ public class LogisticsEngineImpl implements Engine {
         this.vehicleRepository = new VehicleRepositoryImpl();
     }
 
-
     @Override
     public void start() {
         Scanner scanner = new Scanner(System.in);
         while(true) {
-
-
             try {
-
                 String input = scanner.nextLine();
                 if (input.isBlank()) {
                     System.out.println(EMPTY_COMMAND_ERROR);
@@ -55,11 +50,6 @@ public class LogisticsEngineImpl implements Engine {
         }
     }
 
-    // The method is extracting the command.
-    // Creating a command form commandFactory.
-    // Then extracting the parameters from the input and assigning the to the list of stings,
-    // Executes parameters
-    // Prints the result
     private void processCommand(String input){
 
         String commandName = extractCommandName(input);
@@ -70,12 +60,8 @@ public class LogisticsEngineImpl implements Engine {
 
     }
 
-
-
-    // Extracts only the first word of the input which is the command.
     private String extractCommandName(String input){return input.split(" ")[0];}
 
-    // returns parameters as a list of strings. It extracts everything without the first word which is command.
     private List<String> extractCommandParameters(String input){
 
         String[] commandParts = input.split(" ");
