@@ -2,6 +2,7 @@ package com.company.oop.logistics.models.contracts;
 
 import com.company.oop.logistics.models.DeliveryHubImpl;
 import com.company.oop.logistics.models.PackageImpl;
+import com.company.oop.logistics.models.RouteStopImpl;
 import com.company.oop.logistics.models.VehicleImpl;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.RouteStatus;
@@ -15,7 +16,7 @@ public interface Route extends Identifiable{
 
     LocalDateTime getDepartureTime();
 
-    DeliveryHubImpl getExpectedCurrentStop(LocalDateTime timeOfDay);
+    RouteStopImpl getExpectedCurrentStop(LocalDateTime timeOfDay);
 
     RouteStatus getStatus();
 

@@ -1,6 +1,9 @@
 package com.company.oop.logistics.core.repositories;
 
 import com.company.oop.logistics.core.contracts.VehicleRepository;
+import com.company.oop.logistics.models.ActrosTruck;
+import com.company.oop.logistics.models.ManTruck;
+import com.company.oop.logistics.models.ScaniaTruck;
 import com.company.oop.logistics.models.VehicleImpl;
 import com.company.oop.logistics.models.enums.VehicleName;
 import com.company.oop.logistics.models.enums.VehicleStatus;
@@ -52,16 +55,16 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     @Override
     public void loadVehicles() {
 
-        for (int i = 1001; i <= 1010 ; i++) {
-            vehicleMap.put(i, new VehicleImpl(i, VehicleName.SCANIA, 42000, 8000));
+        for (int id = 1001; id <= 1010 ; id++) {
+            vehicleMap.put(id, new ScaniaTruck(id));
         }
-        for (int i = 1011; i <= 1025; i++) {
+        for (int id = 1011; id <= 1025; id++) {
 
-            vehicleMap.put(i, new VehicleImpl(i, VehicleName.MAN, 37000, 10000));
+            vehicleMap.put(id, new ManTruck(id));
         }
-        for (int i = 1026; i <= 1040 ; i++) {
+        for (int id = 1026; id <= 1040 ; id++) {
 
-            vehicleMap.put(i, new VehicleImpl(i, VehicleName.ACTROS, 26000, 13000));
+            vehicleMap.put(id, new ActrosTruck(id));
         }
 
     }

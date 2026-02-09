@@ -9,15 +9,16 @@ import java.util.List;
 
 public interface LogisticsRepository {
 
-
+    List<PackageImpl> getAllPackages();
     List<PackageImpl> getUnassignedPackages();
     //List<VehicleImpl> getVehicles();
-    List<RouteImpl> getRouts();
+    List<RouteImpl> getRoutes();
+
 
 
     <T extends Identifiable>T findElementById(List<T> elements, int id); // this finds any type of classes by id which extents the interface Identifiable;
 
-    PackageImpl createDeliveryPackage(City startLocationName, City endLocationName, int weight, String contactInformation);
+    PackageImpl createDeliveryPackage(City startLocationName, City endLocationName, double weight, String contactInformation);  //changed weight type to double
     RouteImpl createRoute(List<City> stops, LocalDateTime departureTime);
     DeliveryHubImpl createDeliveryHub(City locationName, List<PackageImpl> packages);
     RouteStopImpl createRouteStop(City destination, LocalDateTime arrivalTime);

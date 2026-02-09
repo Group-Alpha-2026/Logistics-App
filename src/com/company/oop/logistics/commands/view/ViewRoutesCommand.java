@@ -12,7 +12,7 @@ public class ViewRoutesCommand implements Command {
     private List<RouteImpl> routes;
 
     public ViewRoutesCommand(LogisticsRepository logisticsRepository){
-        routes = logisticsRepository.getRouts();
+        routes = logisticsRepository.getRoutes();
     }
 
     @Override

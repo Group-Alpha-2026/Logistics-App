@@ -9,7 +9,7 @@ import com.company.oop.logistics.commands.update.UpdateDeliveryRouteCommand;
 import com.company.oop.logistics.commands.view.ViewDeliveryPackagesCommand;
 import com.company.oop.logistics.commands.view.ViewRoutesCommand;
 import com.company.oop.logistics.commands.view.ViewTrucksCommand;
-import com.company.oop.logistics.commands.view.ViewUnsignedPackagesCommand;
+import com.company.oop.logistics.commands.view.ViewUnassignedPackagesCommand;
 import com.company.oop.logistics.core.contracts.CommandFactory;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.core.contracts.VehicleRepository;
@@ -39,8 +39,8 @@ public class CommandFactoryImpl implements CommandFactory {
                 return new ViewDeliveryPackagesCommand(logisticsRepository);
             case VIEWTRUCKS:
                 return new ViewTrucksCommand(vehicleRepository);
-            case VIEWUNUSSIGNEDPACKAGES:
-                return new ViewUnsignedPackagesCommand(logisticsRepository);
+            case VIEWUNASSIGNEDPACKAGES:
+                return new ViewUnassignedPackagesCommand(logisticsRepository);
             default:
                 throw new IllegalArgumentException(String.format(INVALID_COMMAND_ERROR, commandAsAString));
         }

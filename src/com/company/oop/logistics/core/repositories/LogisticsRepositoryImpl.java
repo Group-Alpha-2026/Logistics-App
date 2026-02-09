@@ -4,6 +4,7 @@ import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.models.*;
 import com.company.oop.logistics.models.contracts.Identifiable;
 import com.company.oop.logistics.models.enums.City;
+import com.company.oop.logistics.models.enums.PackageStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -13,7 +14,9 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
 
     private int nextId;
 
-    private final List<PackageImpl> unassignedPackages = new ArrayList<>();
+    private final List<PackageImpl> unassignedPackages = new ArrayList<>(); //if we are using status, we don't need unassignedPackages
+    private final List<PackageImpl> packages = new ArrayList<>(); //all delivery packages in the system,
+    // can access assigned or unassigned from their status
     private final List<RouteImpl> routes = new ArrayList<>();
 
 
@@ -26,10 +29,24 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     public List<PackageImpl> getUnassignedPackages() {
 
         return new ArrayList<>(unassignedPackages);
+
+        //suggestion how to get unassigned packages using their status
+//        List<PackageImpl> unassignedPackagesNew = new ArrayList<>();
+//        for (PackageImpl aPackage : packages) {
+//            if (aPackage.getStatus().equals(PackageStatus.CREATED)) {
+//                unassignedPackagesNew.add(aPackage);
+//            }
+//        }
+//        return unassignedPackagesNew;
+    }
+
+    public List<PackageImpl> getAllPackages() {
+
+        return new ArrayList<>(packages);
     }
 
     @Override
-    public List<RouteImpl> getRouts() {
+    public List<RouteImpl> getRoutes() {
         return new ArrayList<>(routes);
     }
 
@@ -42,9 +59,10 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     }
 
     @Override
-    public PackageImpl createDeliveryPackage(City startLocationName, City endLocationName, int weight, String contactInformation) {
+    public PackageImpl createDeliveryPackage(City startLocationName, City endLocationName, double weight, String contactInformation) { //changed weight type to double
         PackageImpl deliveryPackage = new PackageImpl(++nextId, startLocationName, endLocationName, weight, contactInformation);
-        unassignedPackages.add(deliveryPackage);
+        unassignedPackages.add(deliveryPackage); //if we are using status, we don't need to populate unassignedPackages
+        packages.add(deliveryPackage);
         return deliveryPackage;
     }
 

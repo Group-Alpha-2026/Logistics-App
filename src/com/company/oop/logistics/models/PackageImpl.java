@@ -9,17 +9,17 @@ import java.time.LocalDateTime;
 public class PackageImpl implements Package {
 
     private final int id;
-    private final City startLocationName;
-    private final City endLocationName;
+    private final City startLocation;
+    private final City destination;
     private final double weight;
     private String contactInformation;
     private PackageStatus status;
     private LocalDateTime expectedArrivalTime;
 
-    public PackageImpl(int id, City startLocationName, City endLocationName, int weight, String contactInformation) {
+    public PackageImpl(int id, City startLocationName, City endLocationName, double weight, String contactInformation) { //changed weight type to double
         this.id = id;
-        this.startLocationName = startLocationName;
-        this.endLocationName = endLocationName;
+        this.startLocation = startLocationName;
+        this.destination = endLocationName;
         this.weight = weight;
         setContactInformation(contactInformation);
         setStatus(PackageStatus.CREATED);
@@ -32,12 +32,12 @@ public class PackageImpl implements Package {
 
     @Override
     public City getStartLocation() {
-        return startLocationName;
+        return startLocation;
     }
 
     @Override
     public City getEndLocation() {
-        return endLocationName;
+        return destination;
     }
 
     @Override
@@ -53,7 +53,6 @@ public class PackageImpl implements Package {
     @Override
     public void setContactInformation(String contactInformation) {
 
-        //do we need validation?
         this.contactInformation = contactInformation;
     }
 

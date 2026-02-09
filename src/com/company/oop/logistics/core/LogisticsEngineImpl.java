@@ -1,12 +1,11 @@
 package com.company.oop.logistics.core;
 
 import com.company.oop.logistics.commands.contracts.Command;
-import com.company.oop.logistics.core.contracts.CommandFactory;
-import com.company.oop.logistics.core.contracts.Engine;
-import com.company.oop.logistics.core.contracts.LogisticsRepository;
-import com.company.oop.logistics.core.contracts.VehicleRepository;
+import com.company.oop.logistics.core.contracts.*;
+import com.company.oop.logistics.core.repositories.DistanceRepositoryImpl;
 import com.company.oop.logistics.core.repositories.LogisticsRepositoryImpl;
 import com.company.oop.logistics.core.repositories.VehicleRepositoryImpl;
+import com.company.oop.logistics.models.enums.City;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,12 +20,15 @@ public class LogisticsEngineImpl implements Engine {
     private final CommandFactory commandFactory;
     private final LogisticsRepository logisticsRepository;
     private final VehicleRepository vehicleRepository;
+//    private final DistanceRepository distanceRepository;
+
 
     public LogisticsEngineImpl(){
 
         this.commandFactory =new CommandFactoryImpl();
         this.logisticsRepository = new LogisticsRepositoryImpl();
         this.vehicleRepository = new VehicleRepositoryImpl();
+//        this.distanceRepository = new DistanceRepositoryImpl();
     }
 
     @Override

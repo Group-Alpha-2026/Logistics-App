@@ -4,7 +4,7 @@ import com.company.oop.logistics.models.contracts.Vehicle;
 import com.company.oop.logistics.models.enums.VehicleName;
 import com.company.oop.logistics.models.enums.VehicleStatus;
 
-public class VehicleImpl implements Vehicle {
+public abstract class VehicleImpl implements Vehicle {
 
     private final int id;
     private final VehicleName name;
