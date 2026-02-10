@@ -8,36 +8,37 @@ import com.company.oop.logistics.models.enums.PackageStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class LogisticsRepositoryImpl implements LogisticsRepository {
 
-    private int nextId;
 
-    private final List<PackageImpl> unassignedPackages = new ArrayList<>(); //if we are using status, we don't need unassignedPackages
-    private final List<PackageImpl> packages = new ArrayList<>(); //all delivery packages in the system,
-    // can access assigned or unassigned from their status
-    private final List<RouteImpl> routes = new ArrayList<>();
+    private int nextId;
+    private final List<PackageImpl> packages;
+    private final List<RouteImpl> routes;
+    private final List<City> cities = new ArrayList<>(Arrays.asList(City.values()));
+    private final List<DeliveryHubImpl> deliveryHubs;
+
+
 
 
 
     public LogisticsRepositoryImpl(){
         this.nextId = 0;
+        packages = new ArrayList<>();
+        routes = new ArrayList<>();
+        deliveryHubs = new ArrayList<>();
+        deliveryHubsLoader();
     }
 
     @Override
     public List<PackageImpl> getUnassignedPackages() {
-
-        return new ArrayList<>(unassignedPackages);
-
-        //suggestion how to get unassigned packages using their status
-//        List<PackageImpl> unassignedPackagesNew = new ArrayList<>();
-//        for (PackageImpl aPackage : packages) {
-//            if (aPackage.getStatus().equals(PackageStatus.CREATED)) {
-//                unassignedPackagesNew.add(aPackage);
-//            }
-//        }
-//        return unassignedPackagesNew;
+        return packages
+                .stream()
+                .filter(x -> x.getStatus().equals(PackageStatus.CREATED))
+                .collect(Collectors.toList());
     }
 
     public List<PackageImpl> getAllPackages() {
@@ -61,7 +62,6 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     @Override
     public PackageImpl createDeliveryPackage(City startLocationName, City endLocationName, double weight, String contactInformation) { //changed weight type to double
         PackageImpl deliveryPackage = new PackageImpl(++nextId, startLocationName, endLocationName, weight, contactInformation);
-        unassignedPackages.add(deliveryPackage); //if we are using status, we don't need to populate unassignedPackages
         packages.add(deliveryPackage);
         return deliveryPackage;
     }
@@ -84,4 +84,13 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
         RouteStopImpl routeStop = new RouteStopImpl(destination, arrivalTime);
         return routeStop;
     }
+
+    private void deliveryHubsLoader(){
+        for (City city : cities){
+            deliveryHubs.add(createDeliveryHub(city, new ArrayList<>()));
+        }
+    }
+
+
+
 }
