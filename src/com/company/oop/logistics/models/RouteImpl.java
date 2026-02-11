@@ -76,6 +76,11 @@ public class RouteImpl implements Route {
     }
 
     @Override
+    public void setTotalDistance(int totalDistance) {
+        this.totalDistance = totalDistance;
+    }
+
+    @Override
     public int getTotalDistance() {
         return totalDistance;
     }
