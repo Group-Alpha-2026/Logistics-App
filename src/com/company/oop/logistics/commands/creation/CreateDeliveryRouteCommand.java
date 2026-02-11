@@ -15,7 +15,6 @@ import java.util.List;
 
 public class CreateDeliveryRouteCommand implements Command {
     private static final int EXPECTED_NUMBER_OF_ARGUMENTS = 3;
-    private static final String INVALID_ENUM_FIELD_MESSAGE = "Invalid value for %s. Should be one of the existing locations.";
     private static final String INVALID_DATETIME_FORMAT = "Invalid date format. Please use dd-MM-yyyy HH:mm";
 
     private City startLocation;
@@ -53,7 +52,7 @@ public class CreateDeliveryRouteCommand implements Command {
                 parameters.get(0),
                 City.class,
                 String.format(
-                        INVALID_ENUM_FIELD_MESSAGE, "start location")
+                       CommandsConstants.INVALID_ENUM_FIELD_MESSAGE, "start location")
                 );
         stops.add(startLocation);
 
@@ -68,7 +67,7 @@ public class CreateDeliveryRouteCommand implements Command {
                             parameters.get(i),
                             City.class,
                             String.format(
-                                    INVALID_ENUM_FIELD_MESSAGE, "destination"
+                                    CommandsConstants.INVALID_ENUM_FIELD_MESSAGE, "destination"
                             )
                     )
             );
