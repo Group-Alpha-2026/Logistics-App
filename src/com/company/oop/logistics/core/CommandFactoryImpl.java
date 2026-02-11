@@ -12,6 +12,7 @@ import com.company.oop.logistics.commands.view.ViewTrucksCommand;
 import com.company.oop.logistics.commands.view.ViewUnassignedPackagesCommand;
 import com.company.oop.logistics.core.contracts.CommandFactory;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
+import com.company.oop.logistics.core.contracts.RouteCalculator;
 import com.company.oop.logistics.core.contracts.VehicleRepository;
 import com.company.oop.logistics.utils.ParsingHelpers;
 
@@ -21,7 +22,7 @@ public class CommandFactoryImpl implements CommandFactory {
 
 
     @Override
-    public Command createCommandFactoryFromCommandName(String commandAsAString, LogisticsRepository logisticsRepository, VehicleRepository vehicleRepository) {
+    public Command createCommandFactoryFromCommandName(String commandAsAString, LogisticsRepository logisticsRepository, VehicleRepository vehicleRepository, RouteCalculator routeCalculator) {
         CommandType commandType = ParsingHelpers.tryParseEnum(commandAsAString, CommandType.class, String.format(INVALID_COMMAND_ERROR, commandAsAString));
 
         switch (commandType) {
