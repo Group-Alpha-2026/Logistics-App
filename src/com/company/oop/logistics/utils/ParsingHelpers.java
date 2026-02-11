@@ -26,8 +26,16 @@ public class ParsingHelpers {
         }
     }
 
+    public static int tryParseInt(String valueToParse, String parameterName) {
+        try {
+            return Integer.parseInt(valueToParse);
+        } catch (NumberFormatException e) {
+            throw new InvalidUserInputException(String.format(INVALID_NUMBER_FIELD_MESSAGE, parameterName));
+        }
+    }
+
     public static LocalDateTime tryParseLocalDateTime(String valueToParse, String errorMessage) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm");
         try {
             return LocalDateTime.parse(valueToParse, formatter);
         } catch (DateTimeParseException e) {

@@ -15,7 +15,7 @@ import java.util.List;
 
 public class CreateDeliveryRouteCommand implements Command {
     private static final int EXPECTED_NUMBER_OF_ARGUMENTS = 3;
-    private static final String INVALID_DATETIME_FORMAT = "Invalid date format. Please use dd-MM-yyyy HH:mm";
+    private static final String INVALID_DATETIME_FORMAT = "Invalid date format. Please use dd-MM-yyyyTHH:mm";
 
     private City startLocation;
     private LocalDateTime departureTime;

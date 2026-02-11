@@ -33,7 +33,7 @@ public class CommandFactoryImpl implements CommandFactory {
             case SEARCHROUTE:
                 return new SearchRouteCommand(logisticsRepository);
             case UPDATEDELIVERYROUTE:
-                return new UpdateDeliveryRouteCommand(logisticsRepository);
+                return new UpdateDeliveryRouteCommand(logisticsRepository, routeCalculator, vehicleRepository);
             case VIEWROUTES:
                 return new ViewRoutesCommand(logisticsRepository);
             case VIEWPACKAGES:
