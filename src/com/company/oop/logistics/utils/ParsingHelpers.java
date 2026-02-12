@@ -2,6 +2,10 @@ package com.company.oop.logistics.utils;
 
 import com.company.oop.logistics.exceptions.InvalidUserInputException;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+
 public class ParsingHelpers {
 
     private static final String INVALID_NUMBER_FIELD_MESSAGE = "Invalid value for %s. Should be a number.";
@@ -19,6 +23,23 @@ public class ParsingHelpers {
             return Double.parseDouble(valueToParse);
         } catch (NumberFormatException e) {
             throw new InvalidUserInputException(String.format(INVALID_NUMBER_FIELD_MESSAGE, parameterName));
+        }
+    }
+
+    public static int tryParseInt(String valueToParse, String parameterName) {
+        try {
+            return Integer.parseInt(valueToParse);
+        } catch (NumberFormatException e) {
+            throw new InvalidUserInputException(String.format(INVALID_NUMBER_FIELD_MESSAGE, parameterName));
+        }
+    }
+
+    public static LocalDateTime tryParseLocalDateTime(String valueToParse, String errorMessage) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy'T'HH:mm");
+        try {
+            return LocalDateTime.parse(valueToParse, formatter);
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException(String.format(errorMessage, valueToParse));
         }
     }
 

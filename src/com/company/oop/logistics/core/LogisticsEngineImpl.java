@@ -20,21 +20,23 @@ public class LogisticsEngineImpl implements Engine {
     private final CommandFactory commandFactory;
     private final LogisticsRepository logisticsRepository;
     private final VehicleRepository vehicleRepository;
-//    private final DistanceRepository distanceRepository;
+    private final DistanceRepository distanceRepository;
+    private final RouteCalculator routeCalculator;
 
 
-    public LogisticsEngineImpl(){
+    public LogisticsEngineImpl() {
 
-        this.commandFactory =new CommandFactoryImpl();
+        this.commandFactory = new CommandFactoryImpl();
         this.logisticsRepository = new LogisticsRepositoryImpl();
         this.vehicleRepository = new VehicleRepositoryImpl();
-//        this.distanceRepository = new DistanceRepositoryImpl();
+        this.distanceRepository = new DistanceRepositoryImpl();
+        this.routeCalculator = new RouteCalculatorImpl(distanceRepository);
     }
 
     @Override
     public void start() {
         Scanner scanner = new Scanner(System.in);
-        while(true) {
+        while (true) {
             try {
                 String input = scanner.nextLine();
                 if (input.isBlank()) {
@@ -52,19 +54,21 @@ public class LogisticsEngineImpl implements Engine {
         }
     }
 
-    private void processCommand(String input){
+    private void processCommand(String input) {
 
         String commandName = extractCommandName(input);
-        Command command = commandFactory.createCommandFactoryFromCommandName(commandName, logisticsRepository, vehicleRepository);
+        Command command = commandFactory.createCommandFactoryFromCommandName(commandName, logisticsRepository, vehicleRepository, routeCalculator);
         List<String> parameters = extractCommandParameters(input);
         String executeResult = command.execute(parameters);
         System.out.println(executeResult);
 
     }
 
-    private String extractCommandName(String input){return input.split(" ")[0];}
+    private String extractCommandName(String input) {
+        return input.split(" ")[0];
+    }
 
-    private List<String> extractCommandParameters(String input){
+    private List<String> extractCommandParameters(String input) {
 
         String[] commandParts = input.split(" ");
 

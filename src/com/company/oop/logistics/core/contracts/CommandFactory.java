@@ -4,6 +4,6 @@ import com.company.oop.logistics.commands.contracts.Command;
 
 public interface CommandFactory {
 
-    Command createCommandFactoryFromCommandName(String commandAsAString, LogisticsRepository logisticsRepository, VehicleRepository vehicleRepository);
+    Command createCommandFactoryFromCommandName(String commandAsAString, LogisticsRepository logisticsRepository, VehicleRepository vehicleRepository, RouteCalculator routeCalculator);
 
 }

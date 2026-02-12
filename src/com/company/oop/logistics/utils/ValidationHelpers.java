@@ -12,4 +12,13 @@ public class ValidationHelpers {
         }
     }
 
+    public static void validateMinArgumentsCount(List<String> list, int minExpectedArgumentsCount) {
+        if (list.size() < minExpectedArgumentsCount) {
+            throw new IllegalArgumentException(String.format(
+                    INVALID_NUMBER_OF_ARGUMENTS,
+                    minExpectedArgumentsCount,
+                    list.size()));
+        }
+    }
+
 }

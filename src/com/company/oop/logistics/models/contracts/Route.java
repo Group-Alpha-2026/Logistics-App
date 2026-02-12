@@ -10,7 +10,7 @@ import com.company.oop.logistics.models.enums.RouteStatus;
 import java.time.LocalDateTime;
 import java.util.List;
 
-public interface Route extends Identifiable{
+public interface Route extends Identifiable {
 
     List<City> getStops();
 
@@ -27,6 +27,8 @@ public interface Route extends Identifiable{
     VehicleImpl getVehicle();
 
     void setVehicle(VehicleImpl vehicle);
+
+    void setTotalDistance(int totalDistance);
 
     int getTotalDistance();
 
