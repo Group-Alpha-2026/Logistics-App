@@ -1,6 +1,5 @@
 package com.company.oop.logistics.models;
 
-import com.company.oop.logistics.core.RouteCalculatorImpl;
 import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
@@ -9,9 +8,12 @@ import com.company.oop.logistics.models.enums.VehicleStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.IllegalFormatWidthException;
 import java.util.List;
 
 public class RouteImpl implements Route {
+
+    public static final String STATUS_ERROR = "Cannot revert route status from '%s' to '%s'.";
 
     private final int id;
     private final List<City> stops;
@@ -29,7 +31,7 @@ public class RouteImpl implements Route {
         packages = new ArrayList<>();
         deliveryWeight = 0;
         totalDistance = 0;
-        setStatus(RouteStatus.CREATED);
+        this.status = RouteStatus.CREATED;
     }
 
     @Override
@@ -54,6 +56,14 @@ public class RouteImpl implements Route {
 
     @Override
     public void setStatus(RouteStatus status) {
+        if (this.status.equals(RouteStatus.ONGOING) && status.equals(RouteStatus.CREATED)) {
+            throw new IllegalArgumentException(String.format(STATUS_ERROR, this.status, status));
+        }
+
+        if (this.status.equals(RouteStatus.COMPLETED)) {
+            throw new IllegalArgumentException("Route is already completed. Status cannot be changed.");
+        }
+
         this.status = status;
     }
 
@@ -69,10 +79,17 @@ public class RouteImpl implements Route {
 
     @Override
     public void setVehicle(VehicleImpl vehicle) {
-        if (vehicle.getStatus().equals(VehicleStatus.FREE)
-                && vehicle.getMaxRange() > totalDistance
-                && vehicle.getCapacity() > deliveryWeight)
-            this.vehicle = vehicle;
+        if (!vehicle.getStatus().equals(VehicleStatus.FREE)) {
+            throw new IllegalArgumentException("The truck must be free.");
+        }
+        if (vehicle.getCapacity() < deliveryWeight) {
+            throw new IllegalArgumentException("The truck capacity should be bigger than the route delivery weight.");
+        }
+        if (vehicle.getMaxRange() < totalDistance) {
+            throw new IllegalArgumentException("The max range of the truck should be greater than the total distance of the route.");
+        }
+
+        this.vehicle = vehicle;
     }
 
     @Override
@@ -118,7 +135,7 @@ public class RouteImpl implements Route {
 
         System.out.printf("The package with ID %s has been successfully delivered to %s",
                 p.getId(),
-                p.getEndLocation());
+                p.getDestination());
     }
 
     public void setTotalDistance() {
@@ -129,6 +146,8 @@ public class RouteImpl implements Route {
     @Override
     public String toString() {
         throw new RuntimeException("Need to override toString method for RouteImpl");
+
+        //TODO finish RouteImpl toString()
 
         //route's stops, delivery weight, expected current stop based on time of day
 
