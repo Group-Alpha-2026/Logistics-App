@@ -9,7 +9,7 @@ public interface Package extends Identifiable{
 
     City getStartLocation();
 
-    City getEndLocation();
+    City getDestination();
 
     double getWeight();
 

@@ -8,6 +8,8 @@ import java.time.LocalDateTime;
 
 public class PackageImpl implements Package {
 
+    public static final String STATUS_ERROR = "Cannot revert package status from '%s' to '%s'.";
+
     private final int id;
     private final City startLocation;
     private final City destination;
@@ -22,7 +24,7 @@ public class PackageImpl implements Package {
         this.destination = endLocationName;
         this.weight = weight;
         setContactInformation(contactInformation);
-        setStatus(PackageStatus.CREATED);
+        this.status = PackageStatus.CREATED;
     }
 
     @Override
@@ -36,7 +38,7 @@ public class PackageImpl implements Package {
     }
 
     @Override
-    public City getEndLocation() {
+    public City getDestination() {
         return destination;
     }
 
@@ -63,6 +65,21 @@ public class PackageImpl implements Package {
 
     @Override
     public void setStatus(PackageStatus status) {
+        if (this.status.equals(PackageStatus.DELIVERED)) {
+            throw new IllegalArgumentException("Package is already delevered. Status cannot be changed.");
+        }
+
+        if (this.status.equals(PackageStatus.ASSIGNED_TO_ROUTE)
+                && status.equals(PackageStatus.CREATED)) {
+            throw new IllegalArgumentException(String.format(STATUS_ERROR, getStatus(), status));
+        }
+
+        if (this.status.equals(PackageStatus.EN_ROUTE)
+                && (status.equals(PackageStatus.CREATED)
+                || status.equals(PackageStatus.ASSIGNED_TO_ROUTE))) {
+            throw new IllegalArgumentException(String.format(STATUS_ERROR, getStatus(), status));
+        }
+
         this.status = status;
     }
 
@@ -73,7 +90,7 @@ public class PackageImpl implements Package {
 
     @Override
     public void setExpectedArrivalTime(LocalDateTime expectedArrivalTime) {
-        if (expectedArrivalTime.isBefore(LocalDateTime.now())) {
+        if (!expectedArrivalTime.isAfter(LocalDateTime.now())) {
             throw new IllegalArgumentException("Expected arrival time should " +
                     "be in the future.");
         }
@@ -91,7 +108,7 @@ public class PackageImpl implements Package {
                         "- Status: ",
                 getId(),
                 getStartLocation(),
-                getEndLocation(),
+                getDestination(),
                 getWeight()));
 
         if (status.equals(PackageStatus.DELIVERED)) {
