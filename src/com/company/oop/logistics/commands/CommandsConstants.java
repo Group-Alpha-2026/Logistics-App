@@ -20,4 +20,7 @@ public class CommandsConstants {
             The truck with %d has been assigned to route with ID %d.
             Truck max range: %dkm
             Route total distance: %dkm""";
+    public static final String NO_ROUTES_CREATED = "No routes have been created.";
+    public static final String NO_UNASSIGNEDPACKAGES = "There are currently no unassigned packages.";
+    public static final String NO_PACKAGES_CREATED = "No delivery packages have been created.";
 }

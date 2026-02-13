@@ -8,7 +8,6 @@ import com.company.oop.logistics.models.enums.VehicleStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.IllegalFormatWidthException;
 import java.util.List;
 
 public class RouteImpl implements Route {
