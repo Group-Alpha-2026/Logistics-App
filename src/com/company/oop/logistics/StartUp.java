@@ -1,5 +1,6 @@
-package com.company.oop.logistics.core;
+package com.company.oop.logistics;
 
+import com.company.oop.logistics.core.LogisticsEngineImpl;
 import com.company.oop.logistics.core.contracts.Engine;
 
 public class StartUp {
