@@ -1,6 +1,7 @@
 package com.company.oop.logistics.models;
 
 import com.company.oop.logistics.models.contracts.Route;
+import com.company.oop.logistics.models.contracts.RouteStop;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
@@ -15,7 +16,7 @@ import java.util.List;
 public class RouteImplTests {
 
     public static final int TEST_ID = 20;
-    public static final List<City> TEST_STOPS = List.of(City.ADL, City.ASP, City.BRI);
+    public static final List<RouteStop> TEST_STOPS = List.of(City.ADL, City.ASP, City.BRI);
     public static final LocalDateTime TEST_DEPARTURE_TIME = LocalDateTime.now().plusDays(5);
 
     private RouteImpl getRoute() {

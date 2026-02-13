@@ -20,14 +20,11 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     private final List<DeliveryPackage> deliveryPackages;
     private final List<Route> routes;
     private final List<City> cities = new ArrayList<>(Arrays.asList(City.values()));
-    private final List<DeliveryHub> deliveryHubs;
 
     public LogisticsRepositoryImpl(){
         this.nextId = 0;
         deliveryPackages = new ArrayList<>();
         routes = new ArrayList<>();
-        deliveryHubs = new ArrayList<>();
-        deliveryHubsLoader();
     }
 
     @Override
@@ -69,25 +66,5 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
         routes.add(route);
         return route;
     }
-
-    @Override
-    public DeliveryHub createDeliveryHub(City locationName, List<DeliveryPackage> packages) {
-        DeliveryHub deliveryHub = new DeliveryHubImpl(locationName, packages); // Todo ask ?
-        return deliveryHub; // load atomatic
-    }
-
-    @Override
-    public RouteStop createRouteStop(City destination, LocalDateTime arrivalTime) {
-        RouteStop routeStop = new RouteStopImpl(destination, arrivalTime);
-        return routeStop;
-    }
-
-    private void deliveryHubsLoader(){
-        for (City city : cities){
-            deliveryHubs.add(createDeliveryHub(city, new ArrayList<>()));
-        }
-    }
-
-
 
 }

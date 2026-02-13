@@ -59,19 +59,6 @@ public class RouteCalculatorImpl implements RouteCalculator {
         return routeTimeline;
     }
 
-    // Covers Use Case #3 to return expected current stop based on the time of the day.
-    @Override
-    public RouteStop findCurrentStop(List<RouteStop> timeline, LocalDateTime now) {
-        for (int i = timeline.size() - 1; i >= 0; i--) {
-            RouteStop tempStop = timeline.get(i);
-            if (!now.isBefore(tempStop.getArrivalTime())) {
-                return tempStop;
-            }
-        }
-        return timeline.get(0);
-    }
-
-
     private void validateRoute(List<City> route) {
         if (route == null) {
             throw new IllegalArgumentException(ERROR_INVALID_ROUTE);

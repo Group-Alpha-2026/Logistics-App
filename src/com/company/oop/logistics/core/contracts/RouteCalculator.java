@@ -14,6 +14,4 @@ public interface RouteCalculator  {
     int calculateTotalDistance(List<City> route);
 
     List<RouteStop> calculateTimeline(List<City> route, LocalDateTime departureTime);
-
-    RouteStop findCurrentStop(List<RouteStop> timeline, LocalDateTime now);
 }
