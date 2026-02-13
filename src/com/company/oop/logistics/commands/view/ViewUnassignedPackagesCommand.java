@@ -1,5 +1,6 @@
 package com.company.oop.logistics.commands.view;
 
+import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.models.PackageImpl;
@@ -9,7 +10,7 @@ import java.util.List;
 
 public class ViewUnassignedPackagesCommand implements Command {
 
-    private List<PackageImpl> unassignedPackages;
+    private final List<PackageImpl> unassignedPackages;
 
     public ViewUnassignedPackagesCommand(LogisticsRepository logisticsRepository) {
         unassignedPackages = logisticsRepository.getUnassignedPackages();
@@ -17,6 +18,9 @@ public class ViewUnassignedPackagesCommand implements Command {
 
     @Override
     public String execute(List<String> parameters) {
+        if (unassignedPackages.isEmpty()) {
+            return CommandsConstants.NO_UNASSIGNEDPACKAGES;
+        }
         return ListingHelpers.elementsToSting(unassignedPackages);
     }
 }

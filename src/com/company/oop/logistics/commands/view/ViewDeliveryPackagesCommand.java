@@ -1,5 +1,6 @@
 package com.company.oop.logistics.commands.view;
 
+import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
@@ -11,7 +12,7 @@ import java.util.List;
 
 public class ViewDeliveryPackagesCommand implements Command {
 
-    private List<PackageImpl> packages;
+    private final List<PackageImpl> packages;
 
     public ViewDeliveryPackagesCommand(LogisticsRepository logisticsRepository) {
         packages = logisticsRepository.getAllPackages();
@@ -20,6 +21,9 @@ public class ViewDeliveryPackagesCommand implements Command {
 
     @Override
     public String execute(List<String> parameters) {
+        if (packages.isEmpty()) {
+            return CommandsConstants.NO_PACKAGES_CREATED;
+        }
         return ListingHelpers.elementsToSting(packages);
     }
 }
