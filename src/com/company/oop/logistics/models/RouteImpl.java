@@ -150,7 +150,7 @@ public class RouteImpl implements Route {
 
     @Override
     public String toString() {
-        throw new RuntimeException("Need to override toString method for RouteImpl");
+//        throw new RuntimeException("Need to override toString method for RouteImpl");
 
         //TODO finish RouteImpl toString()
 
@@ -158,20 +158,11 @@ public class RouteImpl implements Route {
 
         //use calculateTimeline(List<City> route, LocalDateTime departureTime) from core/RouteCalculatorImpl??
 
-//        StringBuilder result = new StringBuilder(String.format("Route %s%nStops: %n"));
-//        result.append(String.format("%s (%s)", stops.get(0), getDepartureTime()));
-//
-//        for (int i = 0; i <= stops.size(); i++) {
-//            //use the route calculator to calculate the arrival time
-//            LocalDateTime time = ...;
-//            //for each location and arrival time, append to the result:
-//            result.append(String.format(" → %s (%s)", stops.get(i), time));
-//        }
-//
-//        DeliveryHubImpl currentStop = getExpectedCurrentStop(LocalDateTime.now());
-//        result.append(String.format("%nDelivery weight: %d%nExpected current stop: %s%n----------%n", deliveryWeight, currentStop));
-//
-//        return result.toString();
+        result.append(String.format("%nTotal distance: %d%n", totalDistance));
+        result.append(String.format("Departure time: %s%n", departureTime));
+        result.append(String.format("Delivery weight: %.3f%n", deliveryWeight));
+
+        return result.toString();
 
     }
 }
