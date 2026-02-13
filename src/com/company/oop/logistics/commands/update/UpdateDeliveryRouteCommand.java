@@ -27,7 +27,7 @@ public class UpdateDeliveryRouteCommand implements Command {
     private final VehicleRepository vehicleRepository;
     private ActionType actionType;
     private int routeId;
-    private List<Integer> targetIds;
+    private List<Integer> truckIdOrPackageIds;
 
     public UpdateDeliveryRouteCommand(LogisticsRepository logisticsRepository, RouteCalculator routeCalculator, VehicleRepository vehicleRepository) {
         this.logisticsRepository = logisticsRepository;
@@ -48,13 +48,13 @@ public class UpdateDeliveryRouteCommand implements Command {
     }
 
     private String handleAssignTruck(Route route) {
-        Vehicle truck = vehicleRepository.getAllVehicle().get(targetIds.get(0));
+        Vehicle truck = vehicleRepository.getAllVehicle().get(truckIdOrPackageIds.get(0));
 
         if (truck == null) {
             throw new IllegalArgumentException(
                     String.format(
                             CommandsConstants.TRUCK_DOES_NOT_EXIST,
-                            targetIds.get(0)
+                            truckIdOrPackageIds.get(0)
                     )
             );
         }
@@ -97,20 +97,35 @@ public class UpdateDeliveryRouteCommand implements Command {
             );
         }
 
-        List<RouteStop> timeline = routeCalculator.calculateTimeline(
-                route.getStops(),
-                route.getDepartureTime()
-        );
-
         StringBuilder sb = new StringBuilder();
 
-        for (int pkgID : targetIds) {
+        for (int pkgID : truckIdOrPackageIds) {
             DeliveryPackage pkg = logisticsRepository.findElementById(
                     logisticsRepository.getAllPackages(), pkgID);
 
             if (pkg.getStatus() != PackageStatus.CREATED) {
                 throw new IllegalArgumentException(String.format(
                         CommandsConstants.PACKAGE_ASSIGNED_OR_DELIVER,
+                        pkgID)
+                );
+            }
+
+            if (route.getStops().contains(pkg.getStartLocation()) && route.getStops().contains(pkg.getDestination())) {
+
+                int startLocationIndex = route.getStops().indexOf(pkg.getStartLocation());
+                int destinationIndex = route.getStops().indexOf(pkg.getDestination());
+
+                if (startLocationIndex > destinationIndex) {
+                    throw new IllegalArgumentException(String.format(
+                            CommandsConstants.WRONG_DESTINATIONS_ORDER_FOR_PACKAGE,
+                            routeId,
+                            pkgID)
+                    );
+                }
+            }else{
+                throw new IllegalArgumentException(String.format(
+                        CommandsConstants.ROUTE_DOES_NOT_COVER_REQUIRED_DESTINATIONS,
+                        routeId,
                         pkgID)
                 );
             }
@@ -124,10 +139,10 @@ public class UpdateDeliveryRouteCommand implements Command {
                 );
             }
 
-            LocalDateTime arrivalTime = timeline.stream()
+            LocalDateTime arrivalTime = route.getStops().stream()
                     .filter(stop -> stop.getDestination().equals(pkg.getDestination()))
                     .findFirst()
-                    .map(RouteStopImpl::getArrivalTime)
+                    .map(RouteStop::getArrivalTime)
                     .orElseThrow(() -> new IllegalArgumentException(
                                     String.format(
                                             CommandsConstants.DESTINATION_ROUTE_MISMATCH,
@@ -163,9 +178,9 @@ public class UpdateDeliveryRouteCommand implements Command {
         routeId = ParsingHelpers.tryParseInt
                 (parameters.get(1), "route ID");
 
-        this.targetIds = new ArrayList<>();
+        this.truckIdOrPackageIds = new ArrayList<>();
         for (int i = 2; i < parameters.size(); i++) {
-            targetIds.add(
+            truckIdOrPackageIds.add(
                     ParsingHelpers.tryParseInt(
                             parameters.get(i), "target ID"
                     )

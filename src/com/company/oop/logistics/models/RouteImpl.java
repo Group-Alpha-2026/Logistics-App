@@ -18,20 +18,18 @@ public class RouteImpl implements Route {
     public static final String STATUS_ERROR = "Cannot revert route status from '%s' to '%s'.";
 
     private final int id;
-    private final List<City> stops;
+    private final List<RouteStop> stops;
     private final LocalDateTime departureTime;
     private final List<DeliveryPackage> packages;
-    private double deliveryWeight;
     private Vehicle vehicle;
     private int totalDistance;
     private RouteStatus status;
 
-    public RouteImpl(int id, List<City> stops, LocalDateTime departureTime) {
+    public RouteImpl(int id, List<RouteStop> stops, LocalDateTime departureTime) {
         this.id = id;
         this.stops = stops;
         this.departureTime = departureTime;
         packages = new ArrayList<>();
-        this.deliveryWeight = 0;
         this.totalDistance = 0;
         this.status = RouteStatus.CREATED;
     }
@@ -42,7 +40,7 @@ public class RouteImpl implements Route {
     }
 
     @Override
-    public List<City> getStops() {
+    public List<RouteStop> getStops() {
         return stops;
     }
 
@@ -71,7 +69,9 @@ public class RouteImpl implements Route {
 
     @Override
     public double getDeliveryWeight() {
-        return deliveryWeight;
+        return this.packages.stream()
+                .mapToDouble(DeliveryPackage::getWeight)
+                .sum();
     }
 
     @Override
@@ -84,13 +84,15 @@ public class RouteImpl implements Route {
         if (!vehicle.getStatus().equals(VehicleStatus.FREE)) {
             throw new IllegalArgumentException("The truck must be free.");
         }
+
+        double deliveryWeight = this.getDeliveryWeight();
         if (vehicle.getCapacity() < deliveryWeight) {
             throw new IllegalArgumentException("The truck capacity should be bigger than the route delivery weight.");
         }
+        int totalDistance = this.getTotalDistance();
         if (vehicle.getMaxRange() < totalDistance) {
             throw new IllegalArgumentException("The max range of the truck should be greater than the total distance of the route.");
         }
-
         this.vehicle = vehicle;
     }
 
@@ -106,7 +108,12 @@ public class RouteImpl implements Route {
 
     @Override
     public RouteStop getExpectedCurrentStop(LocalDateTime timeOfDay) {
-        throw new RuntimeException("need to implement getExpectedCurrentStop in RouteImpl");
+        return this.stops.stream()
+                .filter(stop -> stop.getArrivalTime().isAfter(timeOfDay))
+                .findFirst()
+                .orElseThrow(() ->
+                        new RuntimeException("Route completed, no next stop")
+                );
     }
 
     @Override
@@ -116,7 +123,6 @@ public class RouteImpl implements Route {
 
     public void assignPackageToRoute(DeliveryPackage p) {
         packages.add(p);
-        deliveryWeight += p.getWeight();
         p.setStatus(PackageStatus.ASSIGNED_TO_ROUTE);
 
         //Use-case #2: The employee then finds a free truck that meets
@@ -127,7 +133,6 @@ public class RouteImpl implements Route {
 
     public void deliverPackage(DeliveryPackage p) {
         packages.remove(p);
-        deliveryWeight -= p.getWeight();
         p.setStatus(PackageStatus.DELIVERED);
 
     }
@@ -149,7 +154,7 @@ public class RouteImpl implements Route {
 
         result.append(String.format("%nTotal distance: %d%n", totalDistance));
         result.append(String.format("Departure time: %s%n", departureTime));
-        result.append(String.format("Delivery weight: %.3f%n", deliveryWeight));
+        result.append(String.format("Delivery weight: %.3f%n", this.getDeliveryWeight()));
 
         return result.toString();
 

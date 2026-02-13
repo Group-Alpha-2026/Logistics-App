@@ -22,7 +22,7 @@ public class RouteCalculatorImpl implements RouteCalculator {
 
     @Override
     public int calculateDurationMinutes(int distance) {
-        double routeDuration = (double) distance / AVERAGE_SPEED * 60;
+        double routeDuration = ((double) distance / AVERAGE_SPEED) * 60;
 
         return (int) Math.ceil(routeDuration);
     }
@@ -53,7 +53,6 @@ public class RouteCalculatorImpl implements RouteCalculator {
             int duration = calculateDurationMinutes(distance);
             RouteStop previousStop = routeTimeline.get(i - 1);
             LocalDateTime arrivalTime = previousStop.getArrivalTime().plusMinutes(duration);
-
             routeTimeline.add(new RouteStopImpl(route.get(i), arrivalTime));
         }
 

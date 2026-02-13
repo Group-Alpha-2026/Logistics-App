@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface Route extends Identifiable {
 
-    List<City> getStops();
+    List<RouteStop> getStops();
 
     LocalDateTime getDepartureTime();
 

@@ -6,6 +6,7 @@ import com.company.oop.logistics.models.contracts.*;
 import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
+import com.company.oop.logistics.models.enums.RouteStatus;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -63,7 +64,7 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     }
 
     @Override
-    public Route createRoute(List<City> stops, LocalDateTime departureTime) {
+    public Route createRoute(List<RouteStop> stops, LocalDateTime departureTime) {
         Route route = new RouteImpl(++nextId, stops, departureTime);
         routes.add(route);
         return route;

@@ -23,7 +23,7 @@ public interface LogisticsRepository {
     <T extends Identifiable>T findElementById(List<T> elements, int id); // this finds any type of classes by id which extents the interface Identifiable;
 
     DeliveryPackage createDeliveryPackage(City startLocationName, City endLocationName, double weight, String contactInformation);  //changed weight type to double
-    Route createRoute(List<City> stops, LocalDateTime departureTime);
+    Route createRoute(List<RouteStop> stops, LocalDateTime departureTime);
     DeliveryHub createDeliveryHub(City locationName, List<DeliveryPackage> packages);
     RouteStop createRouteStop(City destination, LocalDateTime arrivalTime);
     //VehicleImpl createVehicle(VehicleName name, int capacity, int maxRange); // this will be changed in the future when Vehicle becomes Abstract! Todo

@@ -1,18 +1,18 @@
 package com.company.oop.logistics.core.contracts;
 
 
-import com.company.oop.logistics.models.VehicleImpl;
+import com.company.oop.logistics.models.AbstractVehicle;
 
 import java.util.Map;
 
 public interface VehicleRepository {
 
-    void assignVehicle(VehicleImpl vehicle);
-    void unAssignVehicle(VehicleImpl vehicle);
-    VehicleImpl getVehicle(VehicleImpl vehicle);
-    Map<Integer, VehicleImpl> getAllAssignedVehicles();
-    Map<Integer, VehicleImpl> getAllUnAssignedVehicles();
-    Map<Integer, VehicleImpl> getAllVehicle();
+    void assignVehicle(AbstractVehicle vehicle);
+    void unAssignVehicle(AbstractVehicle vehicle);
+    AbstractVehicle getVehicle(AbstractVehicle vehicle);
+    Map<Integer, AbstractVehicle> getAllAssignedVehicles();
+    Map<Integer, AbstractVehicle> getAllUnAssignedVehicles();
+    Map<Integer, AbstractVehicle> getAllVehicle();
     void loadVehicles();
 
 }

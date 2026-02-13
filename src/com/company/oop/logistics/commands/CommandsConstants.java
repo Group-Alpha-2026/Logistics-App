@@ -23,4 +23,8 @@ public class CommandsConstants {
     public static final String NO_ROUTES_CREATED = "No routes have been created.";
     public static final String NO_UNASSIGNEDPACKAGES = "There are currently no unassigned packages.";
     public static final String NO_PACKAGES_CREATED = "No delivery packages have been created.";
+    public static final String ROUTE_DOES_NOT_COVER_REQUIRED_DESTINATIONS = "Route ID %s does not pass through the required destinations for package ID %s.";
+    public static final String WRONG_DESTINATIONS_ORDER_FOR_PACKAGE = "Route ID %s does not pass through the required destinations in the correct order for package ID %s.";
+
+
 }
