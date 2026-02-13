@@ -1,12 +1,12 @@
 package com.company.oop.logistics.models;
 
-import com.company.oop.logistics.models.contracts.Package;
+import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 
 import java.time.LocalDateTime;
 
-public class PackageImpl implements Package {
+public class DeliveryPackageImpl implements DeliveryPackage {
 
     public static final String STATUS_ERROR = "Cannot revert package status from '%s' to '%s'.";
 
@@ -18,7 +18,7 @@ public class PackageImpl implements Package {
     private PackageStatus status;
     private LocalDateTime expectedArrivalTime;
 
-    public PackageImpl(int id, City startLocationName, City endLocationName, double weight, String contactInformation) { //changed weight type to double
+    public DeliveryPackageImpl(int id, City startLocationName, City endLocationName, double weight, String contactInformation) { //changed weight type to double
         this.id = id;
         this.startLocation = startLocationName;
         this.destination = endLocationName;

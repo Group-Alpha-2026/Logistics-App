@@ -4,7 +4,7 @@ import com.company.oop.logistics.models.contracts.Vehicle;
 import com.company.oop.logistics.models.enums.VehicleName;
 import com.company.oop.logistics.models.enums.VehicleStatus;
 
-public abstract class VehicleImpl implements Vehicle {
+public abstract class AbstractVehicle implements Vehicle {
 
     private final int id;
     private final VehicleName name;
@@ -12,7 +12,7 @@ public abstract class VehicleImpl implements Vehicle {
     private final int maxRange;
     private VehicleStatus status;
 
-    public VehicleImpl(int id, VehicleName name, int capacity, int maxRange) {
+    public AbstractVehicle(int id, VehicleName name, int capacity, int maxRange) {
         this.id = id;
         this.name = name;
         this.capacity = capacity;

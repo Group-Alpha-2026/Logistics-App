@@ -2,7 +2,7 @@ package com.company.oop.logistics.commands.view;
 
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.VehicleRepository;
-import com.company.oop.logistics.models.VehicleImpl;
+import com.company.oop.logistics.models.AbstractVehicle;
 import com.company.oop.logistics.utils.ListingHelpers;
 
 
@@ -12,7 +12,7 @@ import java.util.Map;
 public class ViewTrucksCommand implements Command {
 
 
-    private final  Map<Integer, VehicleImpl> allVehicles;
+    private final  Map<Integer, AbstractVehicle> allVehicles;
 
 
     public ViewTrucksCommand(VehicleRepository vehicleRepository){

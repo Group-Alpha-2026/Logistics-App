@@ -4,6 +4,7 @@ import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.models.RouteImpl;
+import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.utils.ListingHelpers;
 import com.company.oop.logistics.utils.ParsingHelpers;
@@ -30,11 +31,11 @@ public class SearchRouteCommand implements Command {
         ValidationHelpers.validateArgumentsCount(parameters, EXPECTED_NUMBER_OF_ARGUMENTS);
         parseParameters(parameters);
 
-        List<RouteImpl> foundRoutes = new ArrayList<>();
+        List<Route> foundRoutes = new ArrayList<>();
         List<City> stops;
-        List<RouteImpl> allRoutes = repository.getRoutes();
+        List<Route> allRoutes = repository.getRoutes();
 
-        for (RouteImpl route : allRoutes) {
+        for (Route route : allRoutes) {
             stops = route.getStops();
             if (stops.contains(startLocation) && stops.contains(destination)) {
                 if (stops.indexOf(startLocation) < stops.indexOf(destination)) {

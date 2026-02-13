@@ -6,10 +6,12 @@ import com.company.oop.logistics.commands.enums.ActionType;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.core.contracts.RouteCalculator;
 import com.company.oop.logistics.core.contracts.VehicleRepository;
-import com.company.oop.logistics.models.PackageImpl;
 import com.company.oop.logistics.models.RouteImpl;
 import com.company.oop.logistics.models.RouteStopImpl;
-import com.company.oop.logistics.models.VehicleImpl;
+import com.company.oop.logistics.models.contracts.DeliveryPackage;
+import com.company.oop.logistics.models.contracts.Route;
+import com.company.oop.logistics.models.contracts.RouteStop;
+import com.company.oop.logistics.models.contracts.Vehicle;
 import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
 import com.company.oop.logistics.models.enums.VehicleStatus;
@@ -24,8 +26,8 @@ public class UpdateDeliveryRouteCommand implements Command {
     private final RouteCalculator routeCalculator;
     private final VehicleRepository vehicleRepository;
     private ActionType actionType;
-    private int routeID;
-    private List<Integer> targetIDs;
+    private int routeId;
+    private List<Integer> targetIds;
 
     public UpdateDeliveryRouteCommand(LogisticsRepository logisticsRepository, RouteCalculator routeCalculator, VehicleRepository vehicleRepository) {
         this.logisticsRepository = logisticsRepository;
@@ -37,7 +39,7 @@ public class UpdateDeliveryRouteCommand implements Command {
     public String execute(List<String> parameters) {
         parseParameters(parameters);
 
-        RouteImpl route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), routeID);
+        Route route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), routeId);
 
         return switch (actionType) {
             case ASSIGNPACKAGE -> handleAssignPackage(route);
@@ -45,14 +47,14 @@ public class UpdateDeliveryRouteCommand implements Command {
         };
     }
 
-    private String handleAssignTruck(RouteImpl route) {
-        VehicleImpl truck = vehicleRepository.getAllVehicle().get(targetIDs.get(0));
+    private String handleAssignTruck(Route route) {
+        Vehicle truck = vehicleRepository.getAllVehicle().get(targetIds.get(0));
 
         if (truck == null) {
             throw new IllegalArgumentException(
                     String.format(
                             CommandsConstants.TRUCK_DOES_NOT_EXIST,
-                            targetIDs.get(0)
+                            targetIds.get(0)
                     )
             );
         }
@@ -75,7 +77,7 @@ public class UpdateDeliveryRouteCommand implements Command {
         }
 
         route.setVehicle(truck);
-        route.setStatus(RouteStatus.ONGOING);
+        route.setStatus(RouteStatus.ONGOING); // TODO DISCUSS - assigning a truck doesn't change route status
         truck.setStatus(VehicleStatus.ASSIGNED_TO_ROUTE);
 
         return String.format(CommandsConstants.ASSIGNED_TRUCK_TO_ROUTE,
@@ -86,8 +88,8 @@ public class UpdateDeliveryRouteCommand implements Command {
         );
     }
 
-    private String handleAssignPackage(RouteImpl route) {
-        VehicleImpl vehicle = route.getVehicle();
+    private String handleAssignPackage(Route route) {
+        Vehicle vehicle = route.getVehicle();
         if (vehicle == null) {
             throw new IllegalArgumentException(String.format(
                     CommandsConstants.TRUCK_NOT_ASSIGNED,
@@ -95,15 +97,15 @@ public class UpdateDeliveryRouteCommand implements Command {
             );
         }
 
-        List<RouteStopImpl> timeline = routeCalculator.calculateTimeline(
+        List<RouteStop> timeline = routeCalculator.calculateTimeline(
                 route.getStops(),
                 route.getDepartureTime()
         );
 
         StringBuilder sb = new StringBuilder();
 
-        for (int pkgID : targetIDs) {
-            PackageImpl pkg = logisticsRepository.findElementById(
+        for (int pkgID : targetIds) {
+            DeliveryPackage pkg = logisticsRepository.findElementById(
                     logisticsRepository.getAllPackages(), pkgID);
 
             if (pkg.getStatus() != PackageStatus.CREATED) {
@@ -123,14 +125,14 @@ public class UpdateDeliveryRouteCommand implements Command {
             }
 
             LocalDateTime arrivalTime = timeline.stream()
-                    .filter(stop -> stop.getDestination().equals(pkg.getEndLocation()))
+                    .filter(stop -> stop.getDestination().equals(pkg.getDestination()))
                     .findFirst()
                     .map(RouteStopImpl::getArrivalTime)
                     .orElseThrow(() -> new IllegalArgumentException(
                                     String.format(
                                             CommandsConstants.DESTINATION_ROUTE_MISMATCH,
                                             pkgID,
-                                            pkg.getEndLocation(),
+                                            pkg.getDestination(),
                                             route.getId())
                             )
                     );
@@ -141,7 +143,7 @@ public class UpdateDeliveryRouteCommand implements Command {
             sb.append(String.format(
                     CommandsConstants.ASSIGNED_PACKAGE,
                     pkgID,
-                    pkg.getEndLocation(),
+                    pkg.getDestination(),
                     arrivalTime)
             ).append(System.lineSeparator());
         }
@@ -158,12 +160,12 @@ public class UpdateDeliveryRouteCommand implements Command {
                 )
         );
 
-        routeID = ParsingHelpers.tryParseInt
+        routeId = ParsingHelpers.tryParseInt
                 (parameters.get(1), "route ID");
 
-        this.targetIDs = new ArrayList<>();
+        this.targetIds = new ArrayList<>();
         for (int i = 2; i < parameters.size(); i++) {
-            targetIDs.add(
+            targetIds.add(
                     ParsingHelpers.tryParseInt(
                             parameters.get(i), "target ID"
                     )

@@ -5,6 +5,7 @@ import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.core.contracts.RouteCalculator;
 import com.company.oop.logistics.models.RouteImpl;
+import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.utils.ParsingHelpers;
 import com.company.oop.logistics.utils.ValidationHelpers;
@@ -35,7 +36,7 @@ public class CreateDeliveryRouteCommand implements Command {
         parseParameters(parameters);
 
         int distance = routeCalculator.calculateTotalDistance(this.stops);
-        RouteImpl route = repository.createRoute(this.stops, this.departureTime);
+        Route route = repository.createRoute(this.stops, this.departureTime);
         route.setTotalDistance(distance);
 
         return String.format(

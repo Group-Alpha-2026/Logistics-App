@@ -4,8 +4,7 @@ import com.company.oop.logistics.core.contracts.VehicleRepository;
 import com.company.oop.logistics.models.ActrosTruck;
 import com.company.oop.logistics.models.ManTruck;
 import com.company.oop.logistics.models.ScaniaTruck;
-import com.company.oop.logistics.models.VehicleImpl;
-import com.company.oop.logistics.models.enums.VehicleName;
+import com.company.oop.logistics.models.AbstractVehicle;
 import com.company.oop.logistics.models.enums.VehicleStatus;
 
 import java.util.HashMap;
@@ -14,7 +13,7 @@ import java.util.stream.Collectors;
 
 public class VehicleRepositoryImpl implements VehicleRepository {
 
-    private Map<Integer, VehicleImpl> vehicleMap; //TODO explain
+    private Map<Integer, AbstractVehicle> vehicleMap; //TODO explain
 
     public VehicleRepositoryImpl(){
         this.vehicleMap = new HashMap<>();
@@ -22,32 +21,32 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     }
 
     @Override
-    public void assignVehicle(VehicleImpl vehicle) {
+    public void assignVehicle(AbstractVehicle vehicle) {
        vehicle.setStatus(VehicleStatus.ASSIGNED_TO_ROUTE);
     }
 
     @Override
-    public void unAssignVehicle(VehicleImpl vehicle) {
+    public void unAssignVehicle(AbstractVehicle vehicle) {
        vehicle.setStatus(VehicleStatus.FREE);
     }
 
     @Override
-    public VehicleImpl getVehicle(VehicleImpl vehicle) {
+    public AbstractVehicle getVehicle(AbstractVehicle vehicle) {
         return vehicleMap.get(vehicle.getId());
     }
     @Override
-    public  Map<Integer, VehicleImpl> getAllVehicle() {
+    public  Map<Integer, AbstractVehicle> getAllVehicle() {
         return vehicleMap;
     }
 
     @Override
-    public Map<Integer, VehicleImpl> getAllAssignedVehicles() {
+    public Map<Integer, AbstractVehicle> getAllAssignedVehicles() {
         return vehicleMap.entrySet().stream().filter(x -> x.getValue().getStatus().equals(VehicleStatus.ASSIGNED_TO_ROUTE))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 
     @Override
-    public Map<Integer, VehicleImpl> getAllUnAssignedVehicles() {
+    public Map<Integer, AbstractVehicle> getAllUnAssignedVehicles() {
         return vehicleMap.entrySet().stream().filter(x -> x.getValue().getStatus().equals(VehicleStatus.FREE))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }

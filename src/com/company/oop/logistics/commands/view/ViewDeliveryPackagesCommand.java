@@ -4,15 +4,15 @@ import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
-import com.company.oop.logistics.core.repositories.LogisticsRepositoryImpl;
-import com.company.oop.logistics.models.PackageImpl;
+import com.company.oop.logistics.models.DeliveryPackageImpl;
+import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.utils.ListingHelpers;
 
 import java.util.List;
 
 public class ViewDeliveryPackagesCommand implements Command {
 
-    private final List<PackageImpl> packages;
+    private final List<DeliveryPackage> packages;
 
     public ViewDeliveryPackagesCommand(LogisticsRepository logisticsRepository) {
         packages = logisticsRepository.getAllPackages();

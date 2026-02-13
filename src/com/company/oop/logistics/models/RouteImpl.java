@@ -1,6 +1,9 @@
 package com.company.oop.logistics.models;
 
+import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.contracts.Route;
+import com.company.oop.logistics.models.contracts.RouteStop;
+import com.company.oop.logistics.models.contracts.Vehicle;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
@@ -17,9 +20,9 @@ public class RouteImpl implements Route {
     private final int id;
     private final List<City> stops;
     private final LocalDateTime departureTime;
-    private final List<PackageImpl> packages;
+    private final List<DeliveryPackage> packages;
     private double deliveryWeight;
-    private VehicleImpl vehicle;
+    private Vehicle vehicle;
     private int totalDistance;
     private RouteStatus status;
 
@@ -28,8 +31,8 @@ public class RouteImpl implements Route {
         this.stops = stops;
         this.departureTime = departureTime;
         packages = new ArrayList<>();
-        deliveryWeight = 0;
-        totalDistance = 0;
+        this.deliveryWeight = 0;
+        this.totalDistance = 0;
         this.status = RouteStatus.CREATED;
     }
 
@@ -72,12 +75,12 @@ public class RouteImpl implements Route {
     }
 
     @Override
-    public VehicleImpl getVehicle() {
+    public Vehicle getVehicle() {
         return vehicle;
     }
 
     @Override
-    public void setVehicle(VehicleImpl vehicle) {
+    public void setVehicle(Vehicle vehicle) {
         if (!vehicle.getStatus().equals(VehicleStatus.FREE)) {
             throw new IllegalArgumentException("The truck must be free.");
         }
@@ -102,29 +105,19 @@ public class RouteImpl implements Route {
     }
 
     @Override
-    public RouteStopImpl getExpectedCurrentStop(LocalDateTime timeOfDay) {
-
-        //TODO use findCurrentStop(List<RouteStop> timeline, LocalDateTime now) from core/RouteCalculatorImpl?
-        //should we make the findCurrentStop method static, so it can be used without a RouteCalculator instance?
-//        List<RouteStopImpl> timeline = calculateTimeline(stops, departureTime);
-
-//        return findCurrentStop(timeline, LocalDateTime.now());
-
+    public RouteStop getExpectedCurrentStop(LocalDateTime timeOfDay) {
         throw new RuntimeException("need to implement getExpectedCurrentStop in RouteImpl");
     }
 
     @Override
-    public List<PackageImpl> getPackages() {
+    public List<DeliveryPackage> getPackages() {
         return packages;
     }
 
-    public void assignPackageToRoute(PackageImpl p) {
+    public void assignPackageToRoute(DeliveryPackage p) {
         packages.add(p);
         deliveryWeight += p.getWeight();
         p.setStatus(PackageStatus.ASSIGNED_TO_ROUTE);
-        System.out.printf("The package with ID %s has been successfully assigned to route with ID %s",
-                p.getId(),
-                getId());
 
         //Use-case #2: The employee then finds a free truck that meets
         // the required range and capacity and proceeds to bulk assign
@@ -132,19 +125,11 @@ public class RouteImpl implements Route {
         // route id and the packages’ ids. - How do we use the route ID for assigning a package?
     }
 
-    public void deliverPackage(PackageImpl p) {
+    public void deliverPackage(DeliveryPackage p) {
         packages.remove(p);
         deliveryWeight -= p.getWeight();
         p.setStatus(PackageStatus.DELIVERED);
 
-        System.out.printf("The package with ID %s has been successfully delivered to %s",
-                p.getId(),
-                p.getDestination());
-    }
-
-    public void setTotalDistance() {
-        //TODO use calculateTotalDistance from RouteCalculatorImpl
-        //should the moethod be static so we can use it without a RouteCalculator instance?
     }
 
     @Override
@@ -155,7 +140,12 @@ public class RouteImpl implements Route {
 
         //route's stops, delivery weight, expected current stop based on time of day
 
-        //use calculateTimeline(List<City> route, LocalDateTime departureTime) from core/RouteCalculatorImpl??
+        StringBuilder result = new StringBuilder(String.format("Route %s%nStops: %n", id));
+        result.append(String.format("%s", stops.get(0)));
+
+        for (int i = 1; i < stops.size(); i++) {
+            result.append(String.format(" → %s", stops.get(i)));
+        }
 
         result.append(String.format("%nTotal distance: %d%n", totalDistance));
         result.append(String.format("Departure time: %s%n", departureTime));

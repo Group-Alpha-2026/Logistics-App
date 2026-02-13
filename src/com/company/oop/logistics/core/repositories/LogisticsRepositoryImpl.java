@@ -2,7 +2,8 @@ package com.company.oop.logistics.core.repositories;
 
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.models.*;
-import com.company.oop.logistics.models.contracts.Identifiable;
+import com.company.oop.logistics.models.contracts.*;
+import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 
@@ -14,40 +15,35 @@ import java.util.stream.Collectors;
 
 public class LogisticsRepositoryImpl implements LogisticsRepository {
 
-
     private int nextId;
-    private final List<PackageImpl> packages;
-    private final List<RouteImpl> routes;
+    private final List<DeliveryPackage> deliveryPackages;
+    private final List<Route> routes;
     private final List<City> cities = new ArrayList<>(Arrays.asList(City.values()));
-    private final List<DeliveryHubImpl> deliveryHubs;
-
-
-
-
+    private final List<DeliveryHub> deliveryHubs;
 
     public LogisticsRepositoryImpl(){
         this.nextId = 0;
-        packages = new ArrayList<>();
+        deliveryPackages = new ArrayList<>();
         routes = new ArrayList<>();
         deliveryHubs = new ArrayList<>();
         deliveryHubsLoader();
     }
 
     @Override
-    public List<PackageImpl> getUnassignedPackages() {
-        return packages
+    public List<DeliveryPackage> getUnassignedPackages() {
+        return deliveryPackages
                 .stream()
                 .filter(x -> x.getStatus().equals(PackageStatus.CREATED))
                 .collect(Collectors.toList());
     }
 
-    public List<PackageImpl> getAllPackages() {
+    public List<DeliveryPackage> getAllPackages() {
 
-        return new ArrayList<>(packages);
+        return new ArrayList<>(deliveryPackages);
     }
 
     @Override
-    public List<RouteImpl> getRoutes() {
+    public List<Route> getRoutes() {
         return new ArrayList<>(routes);
     }
 
@@ -56,32 +52,32 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
         return elements
                 .stream()
                 .filter(x -> x.getId() == id).findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("NO such Id"));
+                .orElseThrow(() -> new IllegalArgumentException("No such Id"));
     }
 
     @Override
-    public PackageImpl createDeliveryPackage(City startLocationName, City endLocationName, double weight, String contactInformation) { //changed weight type to double
-        PackageImpl deliveryPackage = new PackageImpl(++nextId, startLocationName, endLocationName, weight, contactInformation);
-        packages.add(deliveryPackage);
+    public DeliveryPackage createDeliveryPackage(City startLocationName, City endLocationName, double weight, String contactInformation) {
+        DeliveryPackage deliveryPackage = new DeliveryPackageImpl(++nextId, startLocationName, endLocationName, weight, contactInformation);
+        deliveryPackages.add(deliveryPackage);
         return deliveryPackage;
     }
 
     @Override
-    public RouteImpl createRoute(List<City> stops, LocalDateTime departureTime) {
-        RouteImpl route = new RouteImpl(++nextId, stops, departureTime);
+    public Route createRoute(List<City> stops, LocalDateTime departureTime) {
+        Route route = new RouteImpl(++nextId, stops, departureTime);
         routes.add(route);
         return route;
     }
 
     @Override
-    public DeliveryHubImpl createDeliveryHub(City locationName, List<PackageImpl> packages) {
-        DeliveryHubImpl deliveryHub = new DeliveryHubImpl(locationName, packages); // Todo ask ?
+    public DeliveryHub createDeliveryHub(City locationName, List<DeliveryPackage> packages) {
+        DeliveryHub deliveryHub = new DeliveryHubImpl(locationName, packages); // Todo ask ?
         return deliveryHub; // load atomatic
     }
 
     @Override
-    public RouteStopImpl createRouteStop(City destination, LocalDateTime arrivalTime) {
-        RouteStopImpl routeStop = new RouteStopImpl(destination, arrivalTime);
+    public RouteStop createRouteStop(City destination, LocalDateTime arrivalTime) {
+        RouteStop routeStop = new RouteStopImpl(destination, arrivalTime);
         return routeStop;
     }
 

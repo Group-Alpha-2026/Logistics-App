@@ -3,10 +3,10 @@ package com.company.oop.logistics.commands.creation;
 import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
-import com.company.oop.logistics.models.PackageImpl;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.utils.ParsingHelpers;
 import com.company.oop.logistics.utils.ValidationHelpers;
+import com.company.oop.logistics.models.contracts.DeliveryPackage;
 
 import java.util.List;
 
@@ -32,7 +32,7 @@ public class CreateDeliveryPackageCommand implements Command {
 
         parseParameters(parameters);
 
-        PackageImpl deliveryPackage = logisticsRepository.createDeliveryPackage(startLocation, destination, weight, contactInformation);
+        DeliveryPackage deliveryPackage = logisticsRepository.createDeliveryPackage(startLocation, destination, weight, contactInformation);
 
         return String.format(CommandsConstants.VEHICLE_CREATED_MESSAGE, deliveryPackage.getId());
     }

@@ -1,9 +1,5 @@
 package com.company.oop.logistics.models.contracts;
 
-import com.company.oop.logistics.models.DeliveryHubImpl;
-import com.company.oop.logistics.models.PackageImpl;
-import com.company.oop.logistics.models.RouteStopImpl;
-import com.company.oop.logistics.models.VehicleImpl;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.RouteStatus;
 
@@ -16,7 +12,7 @@ public interface Route extends Identifiable {
 
     LocalDateTime getDepartureTime();
 
-    RouteStopImpl getExpectedCurrentStop(LocalDateTime timeOfDay);
+    RouteStop getExpectedCurrentStop(LocalDateTime timeOfDay);
 
     RouteStatus getStatus();
 
@@ -24,18 +20,18 @@ public interface Route extends Identifiable {
 
     double getDeliveryWeight();
 
-    VehicleImpl getVehicle();
+    Vehicle getVehicle();
 
-    void setVehicle(VehicleImpl vehicle);
+    void setVehicle(Vehicle vehicle);
 
     void setTotalDistance(int totalDistance);
 
     int getTotalDistance();
 
-    List<PackageImpl> getPackages();
+    List<DeliveryPackage> getPackages();
 
-    void assignPackageToRoute(PackageImpl p);
+    void assignPackageToRoute(DeliveryPackage p);
 
-    void deliverPackage(PackageImpl p);
+    void deliverPackage(DeliveryPackage p);
 
 }

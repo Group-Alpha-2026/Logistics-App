@@ -3,6 +3,7 @@ package com.company.oop.logistics.core;
 import com.company.oop.logistics.core.contracts.DistanceRepository;
 import com.company.oop.logistics.models.RouteStopImpl;
 import com.company.oop.logistics.core.contracts.RouteCalculator;
+import com.company.oop.logistics.models.contracts.RouteStop;
 import com.company.oop.logistics.models.enums.City;
 
 import java.time.LocalDateTime;
@@ -40,17 +41,17 @@ public class RouteCalculatorImpl implements RouteCalculator {
     }
 
     @Override
-    public List<RouteStopImpl> calculateTimeline(List<City> route, LocalDateTime departureTime) {
+    public List<RouteStop> calculateTimeline(List<City> route, LocalDateTime departureTime) {
         validateRoute(route);
 
-        List<RouteStopImpl> routeTimeline = new ArrayList<>();
+        List<RouteStop> routeTimeline = new ArrayList<>();
 
         routeTimeline.add(new RouteStopImpl(route.get(0), departureTime));
 
         for (int i = 1; i < route.size(); i++) {
             int distance = distanceRepository.getDistance(route.get(i - 1), route.get(i));
             int duration = calculateDurationMinutes(distance);
-            RouteStopImpl previousStop = routeTimeline.get(i - 1);
+            RouteStop previousStop = routeTimeline.get(i - 1);
             LocalDateTime arrivalTime = previousStop.getArrivalTime().plusMinutes(duration);
 
             routeTimeline.add(new RouteStopImpl(route.get(i), arrivalTime));
@@ -61,14 +62,13 @@ public class RouteCalculatorImpl implements RouteCalculator {
 
     // Covers Use Case #3 to return expected current stop based on the time of the day.
     @Override
-    public RouteStopImpl findCurrentStop(List<RouteStopImpl> timeline, LocalDateTime now) {
+    public RouteStop findCurrentStop(List<RouteStop> timeline, LocalDateTime now) {
         for (int i = timeline.size() - 1; i >= 0; i--) {
-            RouteStopImpl tempStop = timeline.get(i);
+            RouteStop tempStop = timeline.get(i);
             if (!now.isBefore(tempStop.getArrivalTime())) {
                 return tempStop;
             }
         }
-
         return timeline.get(0);
     }
 

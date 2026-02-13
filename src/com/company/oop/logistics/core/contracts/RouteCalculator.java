@@ -1,6 +1,7 @@
 package com.company.oop.logistics.core.contracts;
 
 import com.company.oop.logistics.models.RouteStopImpl;
+import com.company.oop.logistics.models.contracts.RouteStop;
 import com.company.oop.logistics.models.enums.City;
 
 import java.time.LocalDateTime;
@@ -12,7 +13,7 @@ public interface RouteCalculator  {
 
     int calculateTotalDistance(List<City> route);
 
-    List<RouteStopImpl> calculateTimeline(List<City> route, LocalDateTime departureTime);
+    List<RouteStop> calculateTimeline(List<City> route, LocalDateTime departureTime);
 
-    RouteStopImpl findCurrentStop(List<RouteStopImpl> timeline, LocalDateTime now);
+    RouteStop findCurrentStop(List<RouteStop> timeline, LocalDateTime now);
 }

@@ -5,7 +5,7 @@ import com.company.oop.logistics.models.enums.PackageStatus;
 
 import java.time.LocalDateTime;
 
-public interface Package extends Identifiable{
+public interface DeliveryPackage extends Identifiable{
 
     City getStartLocation();
 
