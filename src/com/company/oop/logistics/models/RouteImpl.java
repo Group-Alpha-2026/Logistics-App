@@ -136,7 +136,7 @@ public class RouteImpl implements Route {
         p.setStatus(PackageStatus.DELIVERED);
 
     }
-
+/*
     @Override
     public String toString() {
 //        throw new RuntimeException("Need to override toString method for RouteImpl");
@@ -159,5 +159,30 @@ public class RouteImpl implements Route {
 
         return result.toString();
 
+    }
+}
+*/
+
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder(String.format("Route %s%nStops: %n", id));
+        result.append(String.format("%s", stops.get(0)));
+
+        for (int i = 1; i < stops.size(); i++) {
+            result.append(String.format(" → %s", stops.get(i)));
+        }
+
+        result.append(String.format("%nTotal distance: %d%n", totalDistance));
+        result.append(String.format("Departure time: %s%n", departureTime));
+
+        try {
+            result.append(String.format("Expected current stop: %s%n", getExpectedCurrentStop(LocalDateTime.now())));
+        } catch (RuntimeException e) {
+            result.append(String.format("Expected current stop: %s%n", "N/A"));
+        }
+
+        result.append(String.format("Delivery weight: %.3f%n", this.getDeliveryWeight()));
+
+        return result.toString();
     }
 }
