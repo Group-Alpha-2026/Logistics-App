@@ -23,6 +23,6 @@ public class RouteStopImpl implements RouteStop {
 
     @Override
     public String toString() {
-        return this.destination + "(" + this.arrivalTime + ")";
+        return this.destination + " (" + this.arrivalTime + ")";
     }
 }
