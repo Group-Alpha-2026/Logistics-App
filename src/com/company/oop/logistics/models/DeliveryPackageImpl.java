@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 public class DeliveryPackageImpl implements DeliveryPackage {
 
-    public static final String REVERT_STATUS_ERROR = "Cannot revert package status from '%s' to '%s'.";
+    public static final String SET_STATUS_ERROR = "Cannot change package status from '%s' to '%s'.";
     public static final String SAME_STATUS_ERROR = "This package's status is already '%s'.";
     public static final String DELIVERED_ERROR = "Package is already delevered. Status cannot be changed.";
 
@@ -76,10 +76,10 @@ public class DeliveryPackageImpl implements DeliveryPackage {
             throw new IllegalArgumentException(String.format(SAME_STATUS_ERROR, this.status));
         }
 
-        if ((this.status.equals(PackageStatus.EN_ROUTE) && !status.equals(PackageStatus.DELIVERED)) ||
-                (this.status.equals(PackageStatus.ASSIGNED_TO_ROUTE) && !status.equals(PackageStatus.EN_ROUTE))) {
+        if ((this.status.equals(PackageStatus.ASSIGNED_TO_ROUTE) && !status.equals(PackageStatus.DELIVERED)) ||
+                (this.status.equals(PackageStatus.CREATED) && !status.equals(PackageStatus.ASSIGNED_TO_ROUTE))) {
 
-            throw new IllegalArgumentException(String.format(REVERT_STATUS_ERROR, getStatus(), status));
+            throw new IllegalArgumentException(String.format(SET_STATUS_ERROR, getStatus(), status));
         }
 
         this.status = status;

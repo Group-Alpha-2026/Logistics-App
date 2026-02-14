@@ -100,6 +100,7 @@ public class RouteImpl implements Route {
         }
 
         this.vehicle = vehicle;
+        vehicle.setStatus(VehicleStatus.ASSIGNED_TO_ROUTE);
     }
 
     @Override
