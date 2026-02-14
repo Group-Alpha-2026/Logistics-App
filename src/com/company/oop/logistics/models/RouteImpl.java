@@ -124,11 +124,6 @@ public class RouteImpl implements Route {
     public void assignPackageToRoute(DeliveryPackage p) {
         packages.add(p);
         p.setStatus(PackageStatus.ASSIGNED_TO_ROUTE);
-
-        //Use-case #2: The employee then finds a free truck that meets
-        // the required range and capacity and proceeds to bulk assign
-        // the packages to the newly created route by using the
-        // route id and the packages’ ids. - How do we use the route ID for assigning a package?
     }
 
     public void deliverPackage(DeliveryPackage p) {
@@ -136,32 +131,6 @@ public class RouteImpl implements Route {
         p.setStatus(PackageStatus.DELIVERED);
 
     }
-/*
-    @Override
-    public String toString() {
-//        throw new RuntimeException("Need to override toString method for RouteImpl");
-
-        //TODO finish RouteImpl toString()
-
-        //route's stops, delivery weight, expected current stop based on time of day
-
-        StringBuilder result = new StringBuilder(String.format("Route %s%nStops: %n", id));
-        result.append(String.format("%s", stops.get(0)));
-
-        for (int i = 1; i < stops.size(); i++) {
-            result.append(String.format(" → %s", stops.get(i)));
-        }
-
-        result.append(String.format("%nTotal distance: %d%n", totalDistance));
-        result.append(String.format("Departure time: %s%n", departureTime));
-        result.append(String.format("Expected current stop: %s%n", getExpectedCurrentStop(LocalDateTime.now())));
-        result.append(String.format("Delivery weight: %.3f%n", this.getDeliveryWeight()));
-
-        return result.toString();
-
-    }
-}
-*/
 
     @Override
     public String toString() {
