@@ -39,7 +39,7 @@ insert TOC when finished
 - Create, calculate and manage delivery routes
 - Manage transport vehicles
 - Assign packages and trucks to delivery routes
-- Search for routes
+- Search for routes and packages
 - View information about delivery, routes, packages and trucks
 
 ## Tech Stack
@@ -97,6 +97,36 @@ insert code here
 ### Searching for a route based on package start location and destination
 ```text
 insert code here
+```
+
+### Searching for a delivery package based on ID
+
+To search for a delivery package, use the command "SEARCHPACKAGE" followed by the package ID.
+
+```text
+//input 
+
+SEARCHPACKAGE 3
+```
+
+If the package exists, the system will print out all information available about the delivery package.
+
+```text
+// example output 
+
+Package ID 3
+- Start location: BRI
+- Destination: ADL
+- Weight: 23.450
+- Status: En route, expected arrival time: 2026-03-01T04:47
+```
+
+If no such package is found, the application will print out an informative message.
+
+```text
+//example output
+
+There is no package with ID 7 in the system.
 ```
 
 ### Updating a delivery route by assigning a free truck to it
@@ -195,7 +225,7 @@ Logistics-App/
 │   └── com.company.oop.logistics/
 │       ├── commands/
 │       │    ├── contracts/
-│       │    │   ├── Command.java
+│       │    │   └── Command.java
 │       │    ├── creation/
 │       │    │   ├── CreateDeliveryPackageCommand.java
 │       │    │   └── CreateDeliveryRouteCommand.java

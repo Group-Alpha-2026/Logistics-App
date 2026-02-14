@@ -4,6 +4,7 @@ import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.commands.creation.CreateDeliveryPackageCommand;
 import com.company.oop.logistics.commands.creation.CreateDeliveryRouteCommand;
 import com.company.oop.logistics.commands.enums.CommandType;
+import com.company.oop.logistics.commands.search.SearchPackageCommand;
 import com.company.oop.logistics.commands.search.SearchRouteCommand;
 import com.company.oop.logistics.commands.update.UpdateDeliveryRouteCommand;
 import com.company.oop.logistics.commands.view.ViewDeliveryPackagesCommand;
@@ -32,6 +33,8 @@ public class CommandFactoryImpl implements CommandFactory {
                 return new CreateDeliveryRouteCommand(logisticsRepository, routeCalculator);
             case SEARCHROUTE:
                 return new SearchRouteCommand(logisticsRepository);
+            case SEARCHPACKAGE:
+                return new SearchPackageCommand(logisticsRepository);
             case UPDATEDELIVERYROUTE:
                 return new UpdateDeliveryRouteCommand(logisticsRepository, routeCalculator, vehicleRepository);
             case VIEWROUTES:
