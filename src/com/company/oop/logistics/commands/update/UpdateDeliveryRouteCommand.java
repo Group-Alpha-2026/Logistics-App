@@ -6,8 +6,6 @@ import com.company.oop.logistics.commands.enums.ActionType;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.core.contracts.RouteCalculator;
 import com.company.oop.logistics.core.contracts.VehicleRepository;
-import com.company.oop.logistics.models.RouteImpl;
-import com.company.oop.logistics.models.RouteStopImpl;
 import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.contracts.RouteStop;
@@ -17,12 +15,14 @@ import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
 import com.company.oop.logistics.models.enums.VehicleStatus;
 import com.company.oop.logistics.utils.ParsingHelpers;
+import com.company.oop.logistics.utils.ValidationHelpers;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class UpdateDeliveryRouteCommand implements Command {
+    private final int EXPECTED_NUMBER_OF_ARGUMENTS = 3;
     private final LogisticsRepository logisticsRepository;
     private final RouteCalculator routeCalculator;
     private final VehicleRepository vehicleRepository;
@@ -38,9 +38,16 @@ public class UpdateDeliveryRouteCommand implements Command {
 
     @Override
     public String execute(List<String> parameters) {
+        ValidationHelpers.validateMinArgumentsCount(parameters, EXPECTED_NUMBER_OF_ARGUMENTS);
         parseParameters(parameters);
 
-        Route route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), routeId);
+        Route route;
+
+        try {
+            route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), routeId);
+        } catch (IllegalArgumentException e) {
+            return String.format(CommandsConstants.NO_ROUTE_WITH_ID_EXISTS, routeId);
+        }
 
         return switch (actionType) {
             case ASSIGNPACKAGE -> handleAssignPackage(route);
@@ -56,6 +63,16 @@ public class UpdateDeliveryRouteCommand implements Command {
                     String.format(
                             CommandsConstants.TRUCK_DOES_NOT_EXIST,
                             truckIdOrPackageIds.get(0)
+                    )
+            );
+        }
+
+        if (route.getVehicle() != null) {
+            throw new IllegalArgumentException(
+                    String.format(
+                            CommandsConstants.ROUTE_HAS_ALREADY_ASSIGNED_TRUCK,
+                            route.getId(),
+                            route.getVehicle().getId()
                     )
             );
         }
@@ -106,14 +123,22 @@ public class UpdateDeliveryRouteCommand implements Command {
                 .toList();
 
         for (int pkgID : truckIdOrPackageIds) {
-            DeliveryPackage pkg = logisticsRepository.findElementById(
-                    logisticsRepository.getAllPackages(), pkgID);
+            DeliveryPackage pkg;
+            try {
+                pkg = logisticsRepository.findElementById(
+                        logisticsRepository.getAllPackages(), pkgID);
+            } catch (IllegalArgumentException e) {
+                sb.append(String.format(
+                        CommandsConstants.PACKAGE_DOES_NOT_EXIST, pkgID));
+                continue;
+            }
 
             if (pkg.getStatus() != PackageStatus.CREATED) {
-                throw new IllegalArgumentException(String.format(
-                        CommandsConstants.PACKAGE_ASSIGNED_OR_DELIVER,
+                sb.append(String.format(
+                        CommandsConstants.PACKAGE_ASSIGNED_OR_DELIVERED,
                         pkgID)
-                );
+                ).append(System.lineSeparator());
+                continue;
             }
 
             if (routeCities.contains(pkg.getStartLocation()) && routeCities.contains(pkg.getDestination())) {
@@ -122,27 +147,30 @@ public class UpdateDeliveryRouteCommand implements Command {
                 int destinationIndex = routeCities.indexOf(pkg.getDestination());
 
                 if (startLocationIndex > destinationIndex) {
-                    throw new IllegalArgumentException(String.format(
+                    sb.append(String.format(
                             CommandsConstants.WRONG_DESTINATIONS_ORDER_FOR_PACKAGE,
                             routeId,
                             pkgID)
-                    );
+                    ).append(System.lineSeparator());
+                    continue;
                 }
-            }else{
-                throw new IllegalArgumentException(String.format(
+            } else {
+                sb.append(String.format(
                         CommandsConstants.ROUTE_DOES_NOT_COVER_REQUIRED_DESTINATIONS,
                         routeId,
                         pkgID)
-                );
+                ).append(System.lineSeparator());
+                continue;
             }
 
             if (route.getDeliveryWeight() + pkg.getWeight() > vehicle.getCapacity()) {
-                throw new IllegalArgumentException(String.format(
+                sb.append(String.format(
                         CommandsConstants.MAX_CAPACITY_EXCEEDED,
                         pkgID,
                         pkg.getWeight(),
                         vehicle.getId())
-                );
+                ).append(System.lineSeparator());
+                continue;
             }
 
             LocalDateTime arrivalTime = route.getStops().stream()
