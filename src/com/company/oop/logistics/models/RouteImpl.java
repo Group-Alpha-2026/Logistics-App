@@ -4,7 +4,6 @@ import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.contracts.RouteStop;
 import com.company.oop.logistics.models.contracts.Vehicle;
-import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
 import com.company.oop.logistics.models.enums.VehicleStatus;
