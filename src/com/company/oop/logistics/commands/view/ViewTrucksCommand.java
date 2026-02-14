@@ -23,6 +23,6 @@ public class ViewTrucksCommand implements Command {
     @Override
     public String execute(List<String> parameters) {
 
-        return ListingHelpers.elementsToSting(allVehicles);
+        return ListingHelpers.elementsToString(allVehicles);
     }
 }

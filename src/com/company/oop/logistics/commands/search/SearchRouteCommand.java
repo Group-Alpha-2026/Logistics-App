@@ -3,7 +3,6 @@ package com.company.oop.logistics.commands.search;
 import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
-import com.company.oop.logistics.models.RouteImpl;
 import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.contracts.RouteStop;
 import com.company.oop.logistics.models.enums.City;
@@ -13,7 +12,6 @@ import com.company.oop.logistics.utils.ValidationHelpers;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class SearchRouteCommand implements Command {
     private static final int EXPECTED_NUMBER_OF_ARGUMENTS = 2;
@@ -57,7 +55,7 @@ public class SearchRouteCommand implements Command {
             );
         } else {
 
-            return ListingHelpers.elementsToSting(foundRoutes);
+            return ListingHelpers.elementsToString(foundRoutes);
         }
 
     }

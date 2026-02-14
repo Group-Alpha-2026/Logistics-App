@@ -3,7 +3,6 @@ package com.company.oop.logistics.commands.view;
 import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
-import com.company.oop.logistics.models.DeliveryPackageImpl;
 import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.utils.ListingHelpers;
 
@@ -22,6 +21,6 @@ public class ViewUnassignedPackagesCommand implements Command {
         if (unassignedPackages.isEmpty()) {
             return CommandsConstants.NO_UNASSIGNEDPACKAGES;
         }
-        return ListingHelpers.elementsToSting(unassignedPackages);
+        return ListingHelpers.elementsToString(unassignedPackages);
     }
 }

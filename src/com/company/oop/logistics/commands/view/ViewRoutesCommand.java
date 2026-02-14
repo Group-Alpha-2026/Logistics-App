@@ -3,7 +3,6 @@ package com.company.oop.logistics.commands.view;
 import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
-import com.company.oop.logistics.models.RouteImpl;
 import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.utils.ListingHelpers;
 
@@ -23,6 +22,6 @@ public class ViewRoutesCommand implements Command {
             return CommandsConstants.NO_ROUTES_CREATED;
         }
 
-        return ListingHelpers.elementsToSting(routes);
+        return ListingHelpers.elementsToString(routes);
     }
 }

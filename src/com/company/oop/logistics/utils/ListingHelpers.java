@@ -8,7 +8,7 @@ import java.util.Map;
 
 public class ListingHelpers {
 
-    public static <T extends Identifiable> String elementsToSting(Map<Integer, T> elementsMap) {
+    public static <T extends Identifiable> String elementsToString(Map<Integer, T> elementsMap) {
 
 
         List<String> result = new ArrayList<>();
@@ -20,7 +20,7 @@ public class ListingHelpers {
         return String.join(delimiter, result).trim();
     }
 
-    public static <T extends Identifiable> String elementsToSting(List<T> elementsList) {
+    public static <T extends Identifiable> String elementsToString(List<T> elementsList) {
 
 
         List<String> result = new ArrayList<>();

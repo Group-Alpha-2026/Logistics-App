@@ -9,7 +9,7 @@ public interface VehicleRepository {
 
     void assignVehicle(AbstractVehicle vehicle);
     void unAssignVehicle(AbstractVehicle vehicle);
-    AbstractVehicle getVehicle(AbstractVehicle vehicle);
+    AbstractVehicle getVehicle(int id);
     Map<Integer, AbstractVehicle> getAllAssignedVehicles();
     Map<Integer, AbstractVehicle> getAllUnAssignedVehicles();
     Map<Integer, AbstractVehicle> getAllVehicle();

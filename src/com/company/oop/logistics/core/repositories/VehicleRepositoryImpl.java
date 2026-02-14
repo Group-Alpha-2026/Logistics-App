@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 public class VehicleRepositoryImpl implements VehicleRepository {
 
-    private Map<Integer, AbstractVehicle> vehicleMap; //TODO explain
+    private final Map<Integer, AbstractVehicle> vehicleMap; //TODO explain
 
     public VehicleRepositoryImpl(){
         this.vehicleMap = new HashMap<>();
@@ -31,8 +31,8 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     }
 
     @Override
-    public AbstractVehicle getVehicle(AbstractVehicle vehicle) {
-        return vehicleMap.get(vehicle.getId());
+    public AbstractVehicle getVehicle(int id) {
+        return vehicleMap.get(id);
     }
     @Override
     public  Map<Integer, AbstractVehicle> getAllVehicle() {
