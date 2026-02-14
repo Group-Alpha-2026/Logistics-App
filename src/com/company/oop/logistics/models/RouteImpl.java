@@ -154,6 +154,7 @@ public class RouteImpl implements Route {
 
         result.append(String.format("%nTotal distance: %d%n", totalDistance));
         result.append(String.format("Departure time: %s%n", departureTime));
+        result.append(String.format("Expected current stop: %s%n", getExpectedCurrentStop(LocalDateTime.now())));
         result.append(String.format("Delivery weight: %.3f%n", this.getDeliveryWeight()));
 
         return result.toString();

@@ -32,6 +32,14 @@ public class CreateDeliveryPackageCommand implements Command {
 
         parseParameters(parameters);
 
+        if (startLocation == destination) {
+            throw new IllegalArgumentException(String.format(
+                    CommandsConstants.IDENTICAL_START_LOCATION_AND_DESTINATION,
+                    startLocation,
+                    destination)
+            );
+        }
+
         DeliveryPackage deliveryPackage = logisticsRepository.createDeliveryPackage(startLocation, destination, weight, contactInformation);
 
         return String.format(CommandsConstants.VEHICLE_CREATED_MESSAGE, deliveryPackage.getId());

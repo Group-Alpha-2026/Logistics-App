@@ -12,6 +12,7 @@ import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.contracts.RouteStop;
 import com.company.oop.logistics.models.contracts.Vehicle;
+import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
 import com.company.oop.logistics.models.enums.VehicleStatus;
@@ -99,6 +100,11 @@ public class UpdateDeliveryRouteCommand implements Command {
 
         StringBuilder sb = new StringBuilder();
 
+        List<City> routeCities = route.getStops()
+                .stream()
+                .map(RouteStop::getDestination)
+                .toList();
+
         for (int pkgID : truckIdOrPackageIds) {
             DeliveryPackage pkg = logisticsRepository.findElementById(
                     logisticsRepository.getAllPackages(), pkgID);
@@ -110,10 +116,10 @@ public class UpdateDeliveryRouteCommand implements Command {
                 );
             }
 
-            if (route.getStops().contains(pkg.getStartLocation()) && route.getStops().contains(pkg.getDestination())) {
+            if (routeCities.contains(pkg.getStartLocation()) && routeCities.contains(pkg.getDestination())) {
 
-                int startLocationIndex = route.getStops().indexOf(pkg.getStartLocation());
-                int destinationIndex = route.getStops().indexOf(pkg.getDestination());
+                int startLocationIndex = routeCities.indexOf(pkg.getStartLocation());
+                int destinationIndex = routeCities.indexOf(pkg.getDestination());
 
                 if (startLocationIndex > destinationIndex) {
                     throw new IllegalArgumentException(String.format(
