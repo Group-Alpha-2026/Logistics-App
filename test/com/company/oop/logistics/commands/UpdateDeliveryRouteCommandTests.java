@@ -24,22 +24,20 @@ public class UpdateDeliveryRouteCommandTests {
     private Command cmd;
     private LogisticsRepository logisticsRepository;
     private VehicleRepositoryImpl vehicleRepository;
-    private DistanceRepository distanceRepository;
-    private RouteCalculator routeCalculator;
 
     @BeforeEach
     void setUp() {
         logisticsRepository = new LogisticsRepositoryImpl();
-        distanceRepository = new DistanceRepositoryImpl();
+        DistanceRepository distanceRepository = new DistanceRepositoryImpl();
         vehicleRepository = new VehicleRepositoryImpl();
-        routeCalculator = new RouteCalculatorImpl(distanceRepository);
+        RouteCalculator routeCalculator = new RouteCalculatorImpl(distanceRepository);
 
         List<City> cities = List.of(City.SYD, City.MEL);
         LocalDateTime time = LocalDateTime.now();
         List<RouteStop> stops = routeCalculator.calculateTimeline(cities, time);
         logisticsRepository.createRoute(stops, time);
 
-        cmd = new UpdateDeliveryRouteCommand(logisticsRepository, routeCalculator, vehicleRepository);
+        cmd = new UpdateDeliveryRouteCommand(logisticsRepository, vehicleRepository);
     }
 
     @Test
