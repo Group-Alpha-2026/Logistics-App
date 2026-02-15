@@ -4,7 +4,6 @@ import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.commands.enums.ActionType;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
-import com.company.oop.logistics.core.contracts.RouteCalculator;
 import com.company.oop.logistics.core.contracts.VehicleRepository;
 import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.contracts.Route;
@@ -22,17 +21,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UpdateDeliveryRouteCommand implements Command {
-    private final int EXPECTED_NUMBER_OF_ARGUMENTS = 3;
+    private static final int EXPECTED_NUMBER_OF_ARGUMENTS = 3;
+
     private final LogisticsRepository logisticsRepository;
-    private final RouteCalculator routeCalculator;
     private final VehicleRepository vehicleRepository;
     private ActionType actionType;
     private int routeId;
     private List<Integer> truckIdOrPackageIds;
 
-    public UpdateDeliveryRouteCommand(LogisticsRepository logisticsRepository, RouteCalculator routeCalculator, VehicleRepository vehicleRepository) {
+    public UpdateDeliveryRouteCommand(LogisticsRepository logisticsRepository, VehicleRepository vehicleRepository) {
         this.logisticsRepository = logisticsRepository;
-        this.routeCalculator = routeCalculator;
         this.vehicleRepository = vehicleRepository;
     }
 

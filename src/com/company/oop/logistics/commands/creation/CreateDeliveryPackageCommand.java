@@ -3,6 +3,7 @@ package com.company.oop.logistics.commands.creation;
 import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
+import com.company.oop.logistics.exceptions.InvalidUserInputException;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.utils.ParsingHelpers;
 import com.company.oop.logistics.utils.ValidationHelpers;
@@ -33,7 +34,7 @@ public class CreateDeliveryPackageCommand implements Command {
         parseParameters(parameters);
 
         if (startLocation == destination) {
-            throw new IllegalArgumentException(String.format(
+            throw new InvalidUserInputException(String.format(
                     CommandsConstants.IDENTICAL_START_LOCATION_AND_DESTINATION,
                     startLocation,
                     destination)

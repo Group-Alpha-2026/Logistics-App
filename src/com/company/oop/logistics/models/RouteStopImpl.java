@@ -6,8 +6,8 @@ import com.company.oop.logistics.models.enums.City;
 import java.time.LocalDateTime;
 
 public class RouteStopImpl implements RouteStop {
-    private City destination;
-    private LocalDateTime arrivalTime;
+    private final City destination;
+    private final LocalDateTime arrivalTime;
 
     public RouteStopImpl(City destination, LocalDateTime arrivalTime) {
         this.destination = destination;
@@ -23,6 +23,6 @@ public class RouteStopImpl implements RouteStop {
 
     @Override
     public String toString() {
-        return this.destination + "(" + this.arrivalTime + ")";
+        return this.destination + " (" + this.arrivalTime + ")";
     }
 }

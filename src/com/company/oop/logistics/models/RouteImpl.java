@@ -4,7 +4,6 @@ import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.contracts.RouteStop;
 import com.company.oop.logistics.models.contracts.Vehicle;
-import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
 import com.company.oop.logistics.models.enums.VehicleStatus;
@@ -12,6 +11,7 @@ import com.company.oop.logistics.models.enums.VehicleStatus;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class RouteImpl implements Route {
 
@@ -56,7 +56,11 @@ public class RouteImpl implements Route {
 
     @Override
     public void setStatus(RouteStatus status) {
-        if (this.status.equals(RouteStatus.ONGOING) && status.equals(RouteStatus.CREATED)) {
+        if (this.status.equals(RouteStatus.ONGOING) && !status.equals(RouteStatus.COMPLETED)) {
+            throw new IllegalArgumentException(String.format(STATUS_ERROR, this.status, status));
+        }
+
+        if (this.status.equals(RouteStatus.TRUCK_ASSIGNED) && !status.equals(RouteStatus.ONGOING)) {
             throw new IllegalArgumentException(String.format(STATUS_ERROR, this.status, status));
         }
 
@@ -87,13 +91,16 @@ public class RouteImpl implements Route {
 
         double deliveryWeight = this.getDeliveryWeight();
         if (vehicle.getCapacity() < deliveryWeight) {
-            throw new IllegalArgumentException("The truck capacity should be bigger than the route delivery weight.");
+            throw new IllegalArgumentException("The truck capacity must be bigger than the route delivery weight.");
         }
+
         int totalDistance = this.getTotalDistance();
         if (vehicle.getMaxRange() < totalDistance) {
-            throw new IllegalArgumentException("The max range of the truck should be greater than the total distance of the route.");
+            throw new IllegalArgumentException("The max range of the truck must be greater than the total distance of the route.");
         }
+
         this.vehicle = vehicle;
+        vehicle.setStatus(VehicleStatus.ASSIGNED_TO_ROUTE);
     }
 
     @Override
@@ -112,7 +119,7 @@ public class RouteImpl implements Route {
                 .filter(stop -> stop.getArrivalTime().isAfter(timeOfDay))
                 .findFirst()
                 .orElseThrow(() ->
-                        new RuntimeException("Route completed, no next stop")
+                        new RuntimeException("Route completed, no next stop.")
                 );
     }
 
@@ -124,11 +131,6 @@ public class RouteImpl implements Route {
     public void assignPackageToRoute(DeliveryPackage p) {
         packages.add(p);
         p.setStatus(PackageStatus.ASSIGNED_TO_ROUTE);
-
-        //Use-case #2: The employee then finds a free truck that meets
-        // the required range and capacity and proceeds to bulk assign
-        // the packages to the newly created route by using the
-        // route id and the packages’ ids. - How do we use the route ID for assigning a package?
     }
 
     public void deliverPackage(DeliveryPackage p) {
@@ -136,41 +138,16 @@ public class RouteImpl implements Route {
         p.setStatus(PackageStatus.DELIVERED);
 
     }
-/*
-    @Override
-    public String toString() {
-//        throw new RuntimeException("Need to override toString method for RouteImpl");
-
-        //TODO finish RouteImpl toString()
-
-        //route's stops, delivery weight, expected current stop based on time of day
-
-        StringBuilder result = new StringBuilder(String.format("Route %s%nStops: %n", id));
-        result.append(String.format("%s", stops.get(0)));
-
-        for (int i = 1; i < stops.size(); i++) {
-            result.append(String.format(" → %s", stops.get(i)));
-        }
-
-        result.append(String.format("%nTotal distance: %d%n", totalDistance));
-        result.append(String.format("Departure time: %s%n", departureTime));
-        result.append(String.format("Expected current stop: %s%n", getExpectedCurrentStop(LocalDateTime.now())));
-        result.append(String.format("Delivery weight: %.3f%n", this.getDeliveryWeight()));
-
-        return result.toString();
-
-    }
-}
-*/
 
     @Override
     public String toString() {
-        StringBuilder result = new StringBuilder(String.format("Route %s%nStops: %n", id));
-        result.append(String.format("%s", stops.get(0)));
+        StringBuilder result = new StringBuilder();
+        result.append(String.format("Route %s%nStops: %n", id));
 
-        for (int i = 1; i < stops.size(); i++) {
-            result.append(String.format(" → %s", stops.get(i)));
-        }
+        result.append(stops.stream()
+                .map(RouteStop::toString)
+                .collect(Collectors.joining(" → "))
+        );
 
         result.append(String.format("%nTotal distance: %d%n", totalDistance));
         result.append(String.format("Departure time: %s%n", departureTime));

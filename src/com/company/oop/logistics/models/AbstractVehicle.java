@@ -17,7 +17,7 @@ public abstract class AbstractVehicle implements Vehicle {
         this.name = name;
         this.capacity = capacity;
         this.maxRange = maxRange;
-        setStatus(VehicleStatus.FREE);
+        this.status = VehicleStatus.FREE;
     }
 
     @Override
@@ -47,6 +47,10 @@ public abstract class AbstractVehicle implements Vehicle {
 
     @Override
     public void setStatus(VehicleStatus status) {
+        if (this.status.equals(status)) {
+            throw new IllegalArgumentException(String.format("The vehicle status is already %s.", getStatus()));
+        }
+
         this.status = status;
     }
 

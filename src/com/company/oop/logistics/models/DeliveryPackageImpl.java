@@ -8,7 +8,10 @@ import java.time.LocalDateTime;
 
 public class DeliveryPackageImpl implements DeliveryPackage {
 
-    public static final String STATUS_ERROR = "Cannot revert package status from '%s' to '%s'.";
+    public static final String SET_STATUS_ERROR = "Cannot change package status from '%s' to '%s'.";
+    public static final String SAME_STATUS_ERROR = "This package's status is already '%s'.";
+    public static final String DELIVERED_ERROR = "Package is already delevered. Status cannot be changed.";
+
 
     private final int id;
     private final City startLocation;
@@ -66,18 +69,17 @@ public class DeliveryPackageImpl implements DeliveryPackage {
     @Override
     public void setStatus(PackageStatus status) {
         if (this.status.equals(PackageStatus.DELIVERED)) {
-            throw new IllegalArgumentException("Package is already delevered. Status cannot be changed.");
+            throw new IllegalArgumentException(DELIVERED_ERROR);
         }
 
-        if (this.status.equals(PackageStatus.ASSIGNED_TO_ROUTE)
-                && status.equals(PackageStatus.CREATED)) {
-            throw new IllegalArgumentException(String.format(STATUS_ERROR, getStatus(), status));
+        if (this.status.equals(status)) {
+            throw new IllegalArgumentException(String.format(SAME_STATUS_ERROR, this.status));
         }
 
-        if (this.status.equals(PackageStatus.EN_ROUTE)
-                && (status.equals(PackageStatus.CREATED)
-                || status.equals(PackageStatus.ASSIGNED_TO_ROUTE))) {
-            throw new IllegalArgumentException(String.format(STATUS_ERROR, getStatus(), status));
+        if ((this.status.equals(PackageStatus.ASSIGNED_TO_ROUTE) && !status.equals(PackageStatus.DELIVERED)) ||
+                (this.status.equals(PackageStatus.CREATED) && !status.equals(PackageStatus.ASSIGNED_TO_ROUTE))) {
+
+            throw new IllegalArgumentException(String.format(SET_STATUS_ERROR, getStatus(), status));
         }
 
         this.status = status;
