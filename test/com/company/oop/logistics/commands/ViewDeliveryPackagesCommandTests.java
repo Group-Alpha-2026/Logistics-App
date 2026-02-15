@@ -12,11 +12,6 @@ import java.util.List;
 
 public class ViewDeliveryPackagesCommandTests {
 
-    public static final String START_LOCATION = "BRI";
-    public static final String DESTINATION = "SYD";
-    public static final String WEIGHT = "45.5";
-    public static final String CONTACT_NUMBER = "348573094";
-
     private LogisticsRepository logisticsRepository;
     private ViewDeliveryPackagesCommand command;
     private List<String> parameters;

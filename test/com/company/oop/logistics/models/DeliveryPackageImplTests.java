@@ -1,7 +1,6 @@
 package com.company.oop.logistics.models;
 
 import com.company.oop.logistics.models.contracts.DeliveryPackage;
-import com.company.oop.logistics.models.contracts.RouteStop;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
 import org.junit.jupiter.api.Assertions;
