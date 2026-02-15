@@ -50,7 +50,7 @@ public class UpdateDeliveryRouteCommandTests {
     @Test
     public void execute_Should_AssignSinglePackage_When_ArgumentsAreValid() {
         var route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), 1);
-        var truck = route.getVehicle();
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         route.setVehicle(truck);
 
         var pack1 = logisticsRepository.createDeliveryPackage(City.SYD, City.MEL, 200, "JohnDoe");
@@ -65,7 +65,7 @@ public class UpdateDeliveryRouteCommandTests {
     @Test
     public void execute_Should_BulkAssignPackage_When_ArgumentsAreValid() {
         var route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), 1);
-        var truck = route.getVehicle();
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         route.setVehicle(truck);
 
         var pack1 = logisticsRepository.createDeliveryPackage(City.SYD, City.MEL, 200, "JohnDoe");
@@ -91,7 +91,7 @@ public class UpdateDeliveryRouteCommandTests {
     @Test
     public void execute_Should_ShowError_When_PackageExceedsCapacity() {
         var route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), 1);
-        var truck = route.getVehicle();
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         route.setVehicle(truck);
 
         var heavyPack = logisticsRepository.createDeliveryPackage(City.SYD, City.MEL, 50000, "Giant");
@@ -106,7 +106,7 @@ public class UpdateDeliveryRouteCommandTests {
     @Test
     public void execute_Should_ShowError_When_RouteDoesNotCoverDestination() {
         var route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), 1);
-        var truck = route.getVehicle();
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         route.setVehicle(truck);
 
 
@@ -121,8 +121,7 @@ public class UpdateDeliveryRouteCommandTests {
 
     @Test
     public void execute_Should_ThrowException_When_TruckIsAlreadyBusy() {
-        var route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), 1);
-        var truck = route.getVehicle();
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         truck.setStatus(VehicleStatus.ASSIGNED_TO_ROUTE);
 
         List<String> input = List.of("AssignTruck", "1", "1011");
