@@ -237,14 +237,57 @@ There are currently no unassigned packages.
 
 ### Viewing information about all trucks
 
+To view information about all trucks in the system you need to use the command "VIEWTRUCKS".
+
 ```text
-insert code here
+//input
+VIEWTRUCKS
+```
+This is a short example how it would look like, the system will show you every truck's name, capacity, max range and status.
+
+```text
+Vehicle ID 1001
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
+
+Vehicle ID 1002
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
 ```
 
 ### Viewing information about all delivery routes
 
+To view the delivery routes use the command "VIEWROUTES". It will show every created route.
+
 ```text
-insert code here
+VIEWROUTES
+```
+The app will list all of the routes created with information about It's stops, total distance, departure time, expected current stop and delivery weight.
+```text
+Route 1
+Stops: 
+SYD (2026-02-15T08:00) → MEL (2026-02-15T18:05) → ADL (2026-02-16T02:26)
+Total distance: 1602
+Departure time: 2026-02-15T08:00
+Expected current stop: ADL (2026-02-16T02:26)
+Delivery weight: 0.000
+
+Route 2
+Stops: 
+DAR (2026-02-16T12:00) → ADL (2026-02-17T22:48) → BRI (2026-02-18T20:57)
+Total distance: 4954
+Departure time: 2026-02-16T12:00
+Expected current stop: DAR (2026-02-16T12:00)
+Delivery weight: 0.000
+```
+In case there are no routes created the app will give the following message:
+
+```text
+No routes have been created.
 ```
 
 ## Technical Highlights
