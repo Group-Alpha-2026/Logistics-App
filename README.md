@@ -255,6 +255,9 @@ The application features a `RouteCalculator` component that dynamically generate
 ### Distance Repository
 The `DistanceRepository` serves as the central knowledge base for Australian geography within the app. It maintains a matrix of distances between major city hubs (e.g., SYD to MEL is 877 km), allowing other components to query specific travel distances efficiently.
 
+### Logistics Repository
+The LogisticsRepository serves as the place where classes are created after thay have been validated and after creation they are stored in collections.
+
 ## File Structure
 
 ```text

@@ -8,10 +8,8 @@ import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.core.contracts.RouteCalculator;
 import com.company.oop.logistics.core.repositories.DistanceRepositoryImpl;
 import com.company.oop.logistics.core.repositories.LogisticsRepositoryImpl;
-import com.company.oop.logistics.core.repositories.VehicleRepositoryImpl;
 import com.company.oop.logistics.models.contracts.RouteStop;
 import com.company.oop.logistics.models.enums.City;
-import com.company.oop.logistics.models.enums.RouteStatus;
 import com.company.oop.logistics.models.enums.VehicleStatus;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -23,13 +21,11 @@ import java.util.List;
 public class UpdateDeliveryRouteCommandTests {
     private Command cmd;
     private LogisticsRepository logisticsRepository;
-    private VehicleRepositoryImpl vehicleRepository;
 
     @BeforeEach
     void setUp() {
         logisticsRepository = new LogisticsRepositoryImpl();
         DistanceRepository distanceRepository = new DistanceRepositoryImpl();
-        vehicleRepository = new VehicleRepositoryImpl();
         RouteCalculator routeCalculator = new RouteCalculatorImpl(distanceRepository);
 
         List<City> cities = List.of(City.SYD, City.MEL);
@@ -37,7 +33,7 @@ public class UpdateDeliveryRouteCommandTests {
         List<RouteStop> stops = routeCalculator.calculateTimeline(cities, time);
         logisticsRepository.createRoute(stops, time);
 
-        cmd = new UpdateDeliveryRouteCommand(logisticsRepository, vehicleRepository);
+        cmd = new UpdateDeliveryRouteCommand(logisticsRepository);
     }
 
     @Test
@@ -54,7 +50,7 @@ public class UpdateDeliveryRouteCommandTests {
     @Test
     public void execute_Should_AssignSinglePackage_When_ArgumentsAreValid() {
         var route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), 1);
-        var truck = vehicleRepository.getVehicle(1011);
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         route.setVehicle(truck);
 
         var pack1 = logisticsRepository.createDeliveryPackage(City.SYD, City.MEL, 200, "JohnDoe");
@@ -69,7 +65,7 @@ public class UpdateDeliveryRouteCommandTests {
     @Test
     public void execute_Should_BulkAssignPackage_When_ArgumentsAreValid() {
         var route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), 1);
-        var truck = vehicleRepository.getVehicle(1011);
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         route.setVehicle(truck);
 
         var pack1 = logisticsRepository.createDeliveryPackage(City.SYD, City.MEL, 200, "JohnDoe");
@@ -95,7 +91,7 @@ public class UpdateDeliveryRouteCommandTests {
     @Test
     public void execute_Should_ShowError_When_PackageExceedsCapacity() {
         var route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), 1);
-        var truck = vehicleRepository.getVehicle(1011);
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         route.setVehicle(truck);
 
         var heavyPack = logisticsRepository.createDeliveryPackage(City.SYD, City.MEL, 50000, "Giant");
@@ -110,7 +106,7 @@ public class UpdateDeliveryRouteCommandTests {
     @Test
     public void execute_Should_ShowError_When_RouteDoesNotCoverDestination() {
         var route = logisticsRepository.findElementById(logisticsRepository.getRoutes(), 1);
-        var truck = vehicleRepository.getVehicle(1011);
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         route.setVehicle(truck);
 
 
@@ -125,7 +121,7 @@ public class UpdateDeliveryRouteCommandTests {
 
     @Test
     public void execute_Should_ThrowException_When_TruckIsAlreadyBusy() {
-        var truck = vehicleRepository.getVehicle(1011);
+        var truck = logisticsRepository.getAllVehicle().get(1011);
         truck.setStatus(VehicleStatus.ASSIGNED_TO_ROUTE);
 
         List<String> input = List.of("AssignTruck", "1", "1011");

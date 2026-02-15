@@ -9,9 +9,7 @@ import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class LogisticsRepositoryImpl implements LogisticsRepository {
@@ -19,12 +17,16 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     private int nextId;
     private final List<DeliveryPackage> deliveryPackages;
     private final List<Route> routes;
-    private final List<City> cities = new ArrayList<>(Arrays.asList(City.values()));
+    private final Map<Integer, AbstractVehicle> vehicleMap;
+
+//    private final List<City> cities = new ArrayList<>(Arrays.asList(City.values()));
 
     public LogisticsRepositoryImpl(){
         this.nextId = 0;
         deliveryPackages = new ArrayList<>();
         routes = new ArrayList<>();
+        this.vehicleMap = new HashMap<>();
+        loadVehicles();
     }
 
     @Override
@@ -38,6 +40,10 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     public List<DeliveryPackage> getAllPackages() {
 
         return new ArrayList<>(deliveryPackages);
+    }
+    @Override
+    public  Map<Integer, AbstractVehicle> getAllVehicle() {
+        return vehicleMap;
     }
 
     @Override
@@ -65,6 +71,23 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
         Route route = new RouteImpl(++nextId, stops, departureTime);
         routes.add(route);
         return route;
+    }
+    @Override
+    public void loadVehicles() {
+
+        for (int id = 1001; id <= 1010 ; id++) {
+
+            vehicleMap.put(id, new ScaniaTruck(id));
+        }
+        for (int id = 1011; id <= 1025; id++) {
+
+            vehicleMap.put(id, new ManTruck(id));
+        }
+        for (int id = 1026; id <= 1040 ; id++) {
+
+            vehicleMap.put(id, new ActrosTruck(id));
+        }
+
     }
 
 }

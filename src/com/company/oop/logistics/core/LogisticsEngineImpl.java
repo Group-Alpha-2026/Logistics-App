@@ -4,8 +4,6 @@ import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.core.contracts.*;
 import com.company.oop.logistics.core.repositories.DistanceRepositoryImpl;
 import com.company.oop.logistics.core.repositories.LogisticsRepositoryImpl;
-import com.company.oop.logistics.core.repositories.VehicleRepositoryImpl;
-
 
 
 import java.util.ArrayList;
@@ -20,7 +18,6 @@ public class LogisticsEngineImpl implements Engine {
 
     private final CommandFactory commandFactory;
     private final LogisticsRepository logisticsRepository;
-    private final VehicleRepository vehicleRepository;
     private final RouteCalculator routeCalculator;
 
 
@@ -28,7 +25,6 @@ public class LogisticsEngineImpl implements Engine {
 
         this.commandFactory = new CommandFactoryImpl();
         this.logisticsRepository = new LogisticsRepositoryImpl();
-        this.vehicleRepository = new VehicleRepositoryImpl();
         DistanceRepository distanceRepository = new DistanceRepositoryImpl();
         this.routeCalculator = new RouteCalculatorImpl(distanceRepository);
     }
@@ -58,7 +54,7 @@ public class LogisticsEngineImpl implements Engine {
     private void processCommand(String input) {
 
         String commandName = extractCommandName(input);
-        Command command = commandFactory.createCommandFactoryFromCommandName(commandName, logisticsRepository, vehicleRepository, routeCalculator);
+        Command command = commandFactory.createCommandFactoryFromCommandName(commandName, logisticsRepository, routeCalculator);
         List<String> parameters = extractCommandParameters(input);
         String executeResult = command.execute(parameters);
         System.out.println(executeResult);

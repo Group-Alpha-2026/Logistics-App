@@ -4,7 +4,7 @@ import com.company.oop.logistics.commands.CommandsConstants;
 import com.company.oop.logistics.commands.contracts.Command;
 import com.company.oop.logistics.commands.enums.ActionType;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
-import com.company.oop.logistics.core.contracts.VehicleRepository;
+import com.company.oop.logistics.core.contracts.RouteCalculator;
 import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.contracts.Route;
 import com.company.oop.logistics.models.contracts.RouteStop;
@@ -21,17 +21,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class UpdateDeliveryRouteCommand implements Command {
-    private static final int EXPECTED_NUMBER_OF_ARGUMENTS = 3;
-
+    private final int EXPECTED_NUMBER_OF_ARGUMENTS = 3;
     private final LogisticsRepository logisticsRepository;
-    private final VehicleRepository vehicleRepository;
     private ActionType actionType;
     private int routeId;
     private List<Integer> truckIdOrPackageIds;
 
-    public UpdateDeliveryRouteCommand(LogisticsRepository logisticsRepository, VehicleRepository vehicleRepository) {
+    public UpdateDeliveryRouteCommand(LogisticsRepository logisticsRepository) {
         this.logisticsRepository = logisticsRepository;
-        this.vehicleRepository = vehicleRepository;
+
     }
 
     @Override
@@ -54,7 +52,7 @@ public class UpdateDeliveryRouteCommand implements Command {
     }
 
     private String handleAssignTruck(Route route) {
-        Vehicle truck = vehicleRepository.getAllVehicle().get(truckIdOrPackageIds.get(0));
+        Vehicle truck = logisticsRepository.getAllVehicle().get(truckIdOrPackageIds.get(0));
 
         if (truck == null) {
             throw new IllegalArgumentException(
@@ -93,7 +91,7 @@ public class UpdateDeliveryRouteCommand implements Command {
         }
 
         route.setVehicle(truck);
-        route.setStatus(RouteStatus.TRUCK_ASSIGNED);
+        route.setStatus(RouteStatus.ONGOING);
 
         return String.format(CommandsConstants.ASSIGNED_TRUCK_TO_ROUTE,
                 truck.getId(),

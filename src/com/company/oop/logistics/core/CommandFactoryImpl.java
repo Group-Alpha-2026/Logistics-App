@@ -14,7 +14,6 @@ import com.company.oop.logistics.commands.view.ViewUnassignedPackagesCommand;
 import com.company.oop.logistics.core.contracts.CommandFactory;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.core.contracts.RouteCalculator;
-import com.company.oop.logistics.core.contracts.VehicleRepository;
 import com.company.oop.logistics.utils.ParsingHelpers;
 
 public class CommandFactoryImpl implements CommandFactory {
@@ -23,7 +22,7 @@ public class CommandFactoryImpl implements CommandFactory {
 
 
     @Override
-    public Command createCommandFactoryFromCommandName(String commandAsAString, LogisticsRepository logisticsRepository, VehicleRepository vehicleRepository, RouteCalculator routeCalculator) {
+    public Command createCommandFactoryFromCommandName(String commandAsAString, LogisticsRepository logisticsRepository, RouteCalculator routeCalculator) {
         CommandType commandType = ParsingHelpers.tryParseEnum(commandAsAString, CommandType.class, String.format(INVALID_COMMAND_ERROR, commandAsAString));
 
         switch (commandType) {
@@ -33,16 +32,16 @@ public class CommandFactoryImpl implements CommandFactory {
                 return new CreateDeliveryRouteCommand(logisticsRepository, routeCalculator);
             case SEARCHROUTE:
                 return new SearchRouteCommand(logisticsRepository);
+            case UPDATEDELIVERYROUTE:
+                return new UpdateDeliveryRouteCommand(logisticsRepository);
             case SEARCHPACKAGE:
                 return new SearchPackageCommand(logisticsRepository);
-            case UPDATEDELIVERYROUTE:
-                return new UpdateDeliveryRouteCommand(logisticsRepository, vehicleRepository);
             case VIEWROUTES:
                 return new ViewRoutesCommand(logisticsRepository);
             case VIEWPACKAGES:
                 return new ViewDeliveryPackagesCommand(logisticsRepository);
             case VIEWTRUCKS:
-                return new ViewTrucksCommand(vehicleRepository);
+                return new ViewTrucksCommand(logisticsRepository);
             case VIEWUNASSIGNEDPACKAGES:
                 return new ViewUnassignedPackagesCommand(logisticsRepository);
             default:
