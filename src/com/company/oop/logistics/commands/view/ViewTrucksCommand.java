@@ -1,7 +1,7 @@
 package com.company.oop.logistics.commands.view;
 
 import com.company.oop.logistics.commands.contracts.Command;
-import com.company.oop.logistics.core.contracts.VehicleRepository;
+import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.models.AbstractVehicle;
 import com.company.oop.logistics.utils.ListingHelpers;
 
@@ -15,8 +15,8 @@ public class ViewTrucksCommand implements Command {
     private final  Map<Integer, AbstractVehicle> allVehicles;
 
 
-    public ViewTrucksCommand(VehicleRepository vehicleRepository){
-        allVehicles = vehicleRepository.getAllVehicle();
+    public ViewTrucksCommand(LogisticsRepository logisticsRepository){
+        allVehicles = logisticsRepository.getAllVehicle();
 
     }
 

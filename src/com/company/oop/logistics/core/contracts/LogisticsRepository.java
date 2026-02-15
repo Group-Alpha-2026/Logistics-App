@@ -6,10 +6,13 @@ import com.company.oop.logistics.models.enums.City;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 public interface LogisticsRepository {
 
     List<DeliveryPackage> getAllPackages();
+    Map<Integer, AbstractVehicle> getAllVehicle();
+    void loadVehicles();
     List<DeliveryPackage> getUnassignedPackages();
     //List<VehicleImpl> getVehicles();
     List<Route> getRoutes();
