@@ -23,14 +23,12 @@ import java.util.List;
 public class UpdateDeliveryRouteCommand implements Command {
     private final int EXPECTED_NUMBER_OF_ARGUMENTS = 3;
     private final LogisticsRepository logisticsRepository;
-    private final RouteCalculator routeCalculator;
     private ActionType actionType;
     private int routeId;
     private List<Integer> truckIdOrPackageIds;
 
-    public UpdateDeliveryRouteCommand(LogisticsRepository logisticsRepository, RouteCalculator routeCalculator) {
+    public UpdateDeliveryRouteCommand(LogisticsRepository logisticsRepository) {
         this.logisticsRepository = logisticsRepository;
-        this.routeCalculator = routeCalculator;
 
     }
 
@@ -93,8 +91,7 @@ public class UpdateDeliveryRouteCommand implements Command {
         }
 
         route.setVehicle(truck);
-        route.setStatus(RouteStatus.ONGOING); // TODO DISCUSS - assigning a truck doesn't change route status
-        truck.setStatus(VehicleStatus.ASSIGNED_TO_ROUTE);
+        route.setStatus(RouteStatus.ONGOING);
 
         return String.format(CommandsConstants.ASSIGNED_TRUCK_TO_ROUTE,
                 truck.getId(),
