@@ -274,6 +274,7 @@ Logistics-App/
 │       │    │   ├── ActionType.java
 │       │    │   └── CommandType.java
 │       │    ├── search/
+│       │    │   ├── SearchPackageCommand.java
 │       │    │   └── SearchRouteCommand.java
 │       │    ├── update/
 │       │    │   └── UpdateDeliveryRouteCommand.java
@@ -289,12 +290,10 @@ Logistics-App/
 │       │    │   ├── DistanceRepository.java
 │       │    │   ├── Engine.java
 │       │    │   ├── LogisticsRepository.java
-│       │    │   ├── RouteCalculator.java
-│       │    │   └── VehicleRepository.java
+│       │    │   └── RouteCalculator.java
 │       │    ├── repositories/
 │       │    │   ├── DistanceRepositoryImpl.java
-│       │    │   ├── LogisticsRepositoryImpl.java
-│       │    │   └── VehicleRepositoryImpl.java
+│       │    │   └── LogisticsRepositoryImpl.java
 │       │    ├── CommandFactoryImpl.java
 │       │    ├── LogisticsEngineImpl.java
 │       │    └── RouteCalculatorImpl.java
@@ -327,7 +326,9 @@ Logistics-App/
 │       └── StartUp.java
 ├── tests/
 ├── ApplicationRequirements.md
+├── expected_output.txt
 ├── img_1.png
+├── expected_output.txt
 └── README.md
 
 ```
