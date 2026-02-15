@@ -1,5 +1,6 @@
 package com.company.oop.logistics.commands;
 
+import com.company.oop.logistics.commands.view.ViewDeliveryPackagesCommand;
 import com.company.oop.logistics.commands.view.ViewUnassignedPackagesCommand;
 import com.company.oop.logistics.core.contracts.LogisticsRepository;
 import com.company.oop.logistics.core.repositories.LogisticsRepositoryImpl;
@@ -50,5 +51,15 @@ public class ViewUnassignedPackagesCommandTests {
         String result = command.execute(parameters);
 
         Assertions.assertEquals("There are currently no unassigned packages.", result);
+    }
+
+    @Test
+    public void execute_Should_ThrowException_IfWrongNumberOfParameters() {
+        logisticsRepository = new LogisticsRepositoryImpl();
+        parameters = List.of("2");
+        command = new ViewUnassignedPackagesCommand(logisticsRepository);
+
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> command.execute(parameters));
     }
 }

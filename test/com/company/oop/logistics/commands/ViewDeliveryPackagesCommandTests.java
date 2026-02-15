@@ -43,4 +43,14 @@ public class ViewDeliveryPackagesCommandTests {
 
         Assertions.assertEquals("No delivery packages have been created.", result);
     }
+
+    @Test
+    public void execute_Should_ThrowException_IfWrongNumberOfParameters() {
+        logisticsRepository = new LogisticsRepositoryImpl();
+        parameters = List.of("2");
+        command = new ViewDeliveryPackagesCommand(logisticsRepository);
+
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> command.execute(parameters));
+    }
 }
