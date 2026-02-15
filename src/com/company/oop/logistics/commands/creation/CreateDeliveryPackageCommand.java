@@ -43,7 +43,7 @@ public class CreateDeliveryPackageCommand implements Command {
 
         DeliveryPackage deliveryPackage = logisticsRepository.createDeliveryPackage(startLocation, destination, weight, contactInformation);
 
-        return String.format(CommandsConstants.VEHICLE_CREATED_MESSAGE, deliveryPackage.getId());
+        return String.format(CommandsConstants.PACKAGE_CREATED_MESSAGE, deliveryPackage.getId());
     }
 
     public void parseParameters(List<String> parameters) {

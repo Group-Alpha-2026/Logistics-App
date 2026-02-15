@@ -3,7 +3,7 @@ package com.company.oop.logistics.commands;
 public class CommandsConstants {
 
     // --- Success Messages ---
-    public static final String VEHICLE_CREATED_MESSAGE = "Package with ID %d was created.";
+    public static final String PACKAGE_CREATED_MESSAGE = "Package with ID %d was created.";
     public static final String ROUTE_CREATED_MESSAGE = "Route with ID %d was created. Total distance: %d km.";
     public static final String ASSIGNED_PACKAGE = "Package ID %d assigned. Arrival at %s: %s";
     public static final String ASSIGNED_TRUCK_TO_ROUTE = """

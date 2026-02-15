@@ -64,10 +64,8 @@ public abstract class AbstractVehicle implements Vehicle {
                 getId(), getName(), getCapacity(), getMaxRange()));
         if (getStatus().equals(VehicleStatus.FREE)) {
             result.append("free");
-        } else if (getStatus().equals(VehicleStatus.ASSIGNED_TO_ROUTE)){
-            result.append("assigned to route");
         } else {
-            result.append("en route");
+            result.append("assigned to route");
         }
 
         return result.toString();

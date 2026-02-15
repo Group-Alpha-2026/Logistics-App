@@ -9,7 +9,6 @@ import com.company.oop.logistics.models.enums.PackageStatus;
 import com.company.oop.logistics.models.enums.RouteStatus;
 import org.junit.Test;
 import org.junit.jupiter.api.Assertions;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +23,7 @@ public class RouteImplTests {
     public static final LocalDateTime TEST_DEPARTURE_TIME = LocalDateTime.now().plusDays(5);
 
 
-    private RouteImpl getRoute() {
+    private Route getRoute() {
         return new RouteImpl(TEST_ID, TEST_STOPS, TEST_DEPARTURE_TIME);
     }
 
@@ -155,6 +154,17 @@ public class RouteImplTests {
     }
 
     @Test
+    public void getExpectedRouteStop_Should_ThrowException_When_ThereIsNoNextStop() {
+        Route route = getRoute();
+
+        Assertions.assertThrows(RuntimeException.class,
+                () -> route.getExpectedCurrentStop(
+                        LocalDateTime.of(2026, 3, 3, 13, 56))
+                );
+
+    }
+
+    @Test
     public void assignPackageToRoute_Should_AddPackageToListAndUpdatePackageStatus() {
         Route route = getRoute();
         DeliveryPackage deliveryPackage = new DeliveryPackageImpl(1, City.ASP, City.BRI, 23.4, "8782347092");
@@ -180,5 +190,6 @@ public class RouteImplTests {
                 () -> Assertions.assertEquals(PackageStatus.DELIVERED, deliveryPackage.getStatus())
         );
     }
+
 }
 
