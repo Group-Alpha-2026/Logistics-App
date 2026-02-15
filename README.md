@@ -3,7 +3,28 @@
 A Java-based logistics console application for managing delivery routes, packages, transport vehicles and scheduled stops in major Australian cities.
 
 ## Table of Contents
-insert TOC when finished
+<!-- TOC -->
+* [Logistics App](#logistics-app)
+  * [Table of Contents](#table-of-contents)
+  * [Features](#features)
+  * [Usage](#usage)
+    * [Running the application](#running-the-application)
+    * [Creating a delivery package](#creating-a-delivery-package)
+    * [Creating a delivery route](#creating-a-delivery-route)
+    * [Searching for a route based on package start location and destination](#searching-for-a-route-based-on-package-start-location-and-destination)
+    * [Searching for a delivery package based on ID](#searching-for-a-delivery-package-based-on-id)
+    * [Updating a delivery route by assigning a free truck to it](#updating-a-delivery-route-by-assigning-a-free-truck-to-it)
+    * [Updating a delivery route by assigning a package to it](#updating-a-delivery-route-by-assigning-a-package-to-it)
+    * [Viewing information about all delivery packages](#viewing-information-about-all-delivery-packages)
+    * [Viewing information about all trucks](#viewing-information-about-all-trucks)
+    * [Viewing information about all delivery routes](#viewing-information-about-all-delivery-routes)
+  * [Technical Highlights](#technical-highlights)
+    * [Route Calculation](#route-calculation)
+    * [Distance Repository](#distance-repository)
+    * [Logistics Repository](#logistics-repository)
+  * [File Structure](#file-structure)
+  * [Authors](#authors)
+<!-- TOC --> 
 
 ## Features
 
@@ -266,7 +287,7 @@ To view the delivery routes use the command "VIEWROUTES". It will show every cre
 ```text
 VIEWROUTES
 ```
-The app will list all of the routes created with information about It's stops, total distance, departure time, expected current stop and delivery weight.
+The app will list all of the routes created with information about their stops, total distance, departure time, expected current stop and delivery weight.
 ```text
 Route 1
 Stops: 
