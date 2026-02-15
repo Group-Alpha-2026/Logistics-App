@@ -1,0 +1,385 @@
+No delivery packages have been created.
+No routes have been created.
+There are currently no unassigned packages.
+Start location SYD cannot be the same as the destination SYD.
+Invalid value for starting location. Should be one of the existing locations.
+Invalid value for destination. Should be one of the existing locations.
+Invalid value for weight. Should be a number.
+Package with ID 1 was created.
+Package with ID 2 was created.
+Package with ID 3 was created.
+Package with ID 4 was created.
+Package with ID 5 was created.
+Invalid number of arguments. Expected: 3, Received: 2
+Invalid date format. Please use dd-MM-yyyyTHH:mm
+Route with ID 6 was created. Total distance: 877 km.
+Route with ID 7 was created. Total distance: 2255 km.
+Route with ID 8 was created. Total distance: 7451 km.
+Route with ID 9 was created. Total distance: 1376 km.
+There is no package with ID 999 in the system.
+Package ID 1
+- Start location: SYD
+- Destination: MEL
+- Weight: 45.000
+- Status: Not assigned to a route yet
+No routes found for the desired start location SYD and destination PER.
+Route 6
+Stops:
+SYD (2026-02-15T12:00) → MEL (2026-02-15T22:05)
+Total distance: 877
+Departure time: 2026-02-15T12:00
+Expected current stop: SYD (2026-02-15T12:00)
+Delivery weight: 0.000
+Route 7
+Stops:
+MEL (2026-02-15T14:00) → ADL (2026-02-15T22:21) → ASP (2026-02-16T15:57)
+Total distance: 2255
+Departure time: 2026-02-15T14:00
+Expected current stop: MEL (2026-02-15T14:00)
+Delivery weight: 0.000
+Invalid command with name: INVALID
+Route with ID 999 was not found
+The truck with ID 9999 does not exist.
+The truck with ID 1001 has been assigned to route with ID 7.
+Truck max range: 8000km
+Route total distance: 2255km
+The desired truck with ID 1001 is not available.
+The truck with ID 1002 has been assigned to route with ID 6.
+Truck max range: 8000km
+Route total distance: 877km
+The truck with ID 1026 has been assigned to route with ID 8.
+Truck max range: 13000km
+Route total distance: 7451km
+Route with ID 999 was not found
+The package with ID 999 does not exist.
+Package ID 1 assigned. Arrival at MEL: 2026-02-15T22:05
+Package 1 is already assigned or delivered!
+Package ID 2 assigned. Arrival at ADL: 2026-02-15T22:21
+Package ID 3 assigned. Arrival at ASP: 2026-02-16T15:57
+The package with ID 999 does not exist.
+Route ID 7 does not pass through the required destinations for package ID 5.
+Route ID 7 does not pass through the required destinations for package ID 4.
+Package with ID 10 was created.
+The package with ID 10 and weight 40000.00 kg exceed the maximum capacity of the truck with ID 1001.
+Route 6
+Stops:
+SYD (2026-02-15T12:00) → MEL (2026-02-15T22:05)
+Total distance: 877
+Departure time: 2026-02-15T12:00
+Expected current stop: SYD (2026-02-15T12:00)
+Delivery weight: 45.000
+
+Route 7
+Stops:
+MEL (2026-02-15T14:00) → ADL (2026-02-15T22:21) → ASP (2026-02-16T15:57)
+Total distance: 2255
+Departure time: 2026-02-15T14:00
+Expected current stop: MEL (2026-02-15T14:00)
+Delivery weight: 25100.000
+
+Route 8
+Stops:
+PER (2025-01-01T08:00) → DAR (2025-01-03T06:16) → BRI (2025-01-04T21:39)
+Total distance: 7451
+Departure time: 2025-01-01T08:00
+Expected current stop: N/A
+Delivery weight: 0.000
+
+Route 9
+Stops:
+SYD (2030-01-01T09:00) → ADL (2030-01-02T00:49)
+Total distance: 1376
+Departure time: 2030-01-01T09:00
+Expected current stop: SYD (2030-01-01T09:00)
+Delivery weight: 0.000
+Package ID 1
+- Start location: SYD
+- Destination: MEL
+- Weight: 45.000
+- Status: En route, expected arrival time: 2026-02-15T22:05
+
+Package ID 2
+- Start location: MEL
+- Destination: ADL
+- Weight: 100.000
+- Status: En route, expected arrival time: 2026-02-15T22:21
+
+Package ID 3
+- Start location: ADL
+- Destination: ASP
+- Weight: 25000.000
+- Status: En route, expected arrival time: 2026-02-16T15:57
+
+Package ID 4
+- Start location: PER
+- Destination: DAR
+- Weight: 50.000
+- Status: Not assigned to a route yet
+
+Package ID 5
+- Start location: SYD
+- Destination: BRI
+- Weight: 10.000
+- Status: Not assigned to a route yet
+
+Package ID 10
+- Start location: MEL
+- Destination: ASP
+- Weight: 40000.000
+- Status: Not assigned to a route yet
+Package ID 4
+- Start location: PER
+- Destination: DAR
+- Weight: 50.000
+- Status: Not assigned to a route yet
+
+Package ID 5
+- Start location: SYD
+- Destination: BRI
+- Weight: 10.000
+- Status: Not assigned to a route yet
+
+Package ID 10
+- Start location: MEL
+- Destination: ASP
+- Weight: 40000.000
+- Status: Not assigned to a route yet
+Vehicle ID 1024
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1025
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1026
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: assigned to route
+
+Vehicle ID 1027
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1028
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1029
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1030
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1031
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1032
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1033
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1034
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1035
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1036
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1037
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1038
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1039
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1040
+- Vehicle name: ACTROS
+- Capacity: 26000
+- Max Range (km): 13000
+- Status: free
+
+Vehicle ID 1001
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: assigned to route
+
+Vehicle ID 1002
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: assigned to route
+
+Vehicle ID 1003
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
+
+Vehicle ID 1004
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
+
+Vehicle ID 1005
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
+
+Vehicle ID 1006
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
+
+Vehicle ID 1007
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
+
+Vehicle ID 1008
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
+
+Vehicle ID 1009
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
+
+Vehicle ID 1010
+- Vehicle name: SCANIA
+- Capacity: 42000
+- Max Range (km): 8000
+- Status: free
+
+Vehicle ID 1011
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1012
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1013
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1014
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1015
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1016
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1017
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1018
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1019
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1020
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1021
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1022
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free
+
+Vehicle ID 1023
+- Vehicle name: MAN
+- Capacity: 37000
+- Max Range (km): 10000
+- Status: free

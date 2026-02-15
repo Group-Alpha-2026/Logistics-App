@@ -23,7 +23,7 @@ public class CommandsConstants {
     public static final String ROUTE_HAS_ALREADY_ASSIGNED_TRUCK = "The route with ID %d has already an assigned truck with ID %d.";
 
     // --- Package Constraints ---
-    public static final String PACKAGE_DOES_NOT_EXIST = "The package with ID %d does not exist.";
+    public static final String PACKAGE_DOES_NOT_EXIST = "The package with ID %d does not exist.\n";
     public static final String PACKAGE_ASSIGNED_OR_DELIVERED = "Package %d is already assigned or delivered!";
     public static final String MAX_CAPACITY_EXCEEDED = "The package with ID %d and weight %.2f kg exceed the maximum capacity of the truck with ID %d.";
 

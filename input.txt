@@ -1,0 +1,42 @@
+ViewPackages
+ViewRoutes
+ViewUnassignedPackages
+CreateDeliveryPackage SYD SYD 10 JohnDoe
+CreateDeliveryPackage INVALID MEL 10 JohnDoe
+CreateDeliveryPackage SYD INVALID 10 JohnDoe
+CreateDeliveryPackage SYD MEL INVALID JohnDoe
+CreateDeliveryPackage SYD MEL 45 JohnDoe
+CreateDeliveryPackage MEL ADL 100 JaneDoe
+CreateDeliveryPackage ADL ASP 25000 HeavyMachinery
+CreateDeliveryPackage PER DAR 50 RemoteClient
+CreateDeliveryPackage SYD BRI 10 WrongPathClient
+CreateDeliveryRoute SYD 15-02-2026T12:00
+CreateDeliveryRoute SYD INVALID_DATE MEL
+CreateDeliveryRoute SYD 15-02-2026T12:00 MEL
+CreateDeliveryRoute MEL 15-02-2026T14:00 ADL ASP
+CreateDeliveryRoute PER 01-01-2025T08:00 DAR BRI
+CreateDeliveryRoute SYD 01-01-2030T09:00 ADL
+SearchPackage 999
+SearchPackage 1
+SearchRoute SYD PER
+SearchRoute SYD MEL
+SearchRoute MEL ASP
+UpdateDeliveryRoute INVALID 6 1001
+UpdateDeliveryRoute ASSIGNTRUCK 999 1001
+UpdateDeliveryRoute ASSIGNTRUCK 6 9999
+UpdateDeliveryRoute ASSIGNTRUCK 7 1001
+UpdateDeliveryRoute ASSIGNTRUCK 6 1001
+UpdateDeliveryRoute ASSIGNTRUCK 6 1002
+UpdateDeliveryRoute ASSIGNTRUCK 8 1026
+UpdateDeliveryRoute ASSIGNPACKAGE 999 1
+UpdateDeliveryRoute ASSIGNPACKAGE 6 999
+UpdateDeliveryRoute ASSIGNPACKAGE 6 1
+UpdateDeliveryRoute ASSIGNPACKAGE 6 1
+UpdateDeliveryRoute ASSIGNPACKAGE 7 2 3 999 5 4
+CreateDeliveryPackage MEL ASP 40000 SuperHeavy
+UpdateDeliveryRoute ASSIGNPACKAGE 7 10
+ViewRoutes
+ViewPackages
+ViewUnassignedPackages
+ViewTrucks
+Exit
