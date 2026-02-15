@@ -18,19 +18,16 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class SearchRouteCommandTests {
-    private LogisticsRepository logisticsRepository;
-    private DistanceRepository distanceRepository;
-    private RouteCalculator routeCalculator;
     private Command cmd;
 
     @BeforeEach
     void setUp() {
-        logisticsRepository = new LogisticsRepositoryImpl();
-        distanceRepository = new DistanceRepositoryImpl();
-        routeCalculator = new RouteCalculatorImpl(distanceRepository);
+        LogisticsRepository logisticsRepository = new LogisticsRepositoryImpl();
+        DistanceRepository distanceRepository = new DistanceRepositoryImpl();
+        RouteCalculator routeCalculator = new RouteCalculatorImpl(distanceRepository);
 
         List<City> cities = List.of(City.SYD, City.MEL);
-        LocalDateTime time = LocalDateTime.of(2026, 2, 14, 10, 0);
+        LocalDateTime time = LocalDateTime.now();
         List<RouteStop> stops = routeCalculator.calculateTimeline(cities, time);
         logisticsRepository.createRoute(stops, time);
 

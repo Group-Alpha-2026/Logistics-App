@@ -95,7 +95,7 @@ public class UpdateDeliveryRouteCommand implements Command {
         }
 
         route.setVehicle(truck);
-        route.setStatus(RouteStatus.ONGOING); // TODO DISCUSS - assigning a truck doesn't change route status
+        route.setStatus(RouteStatus.TRUCK_ASSIGNED);
         truck.setStatus(VehicleStatus.ASSIGNED_TO_ROUTE);
 
         return String.format(CommandsConstants.ASSIGNED_TRUCK_TO_ROUTE,

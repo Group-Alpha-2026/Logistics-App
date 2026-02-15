@@ -20,7 +20,7 @@ It assigns a truck/package to a route.
 - `calculateTimeline` is the main method here.
 
 ### 5. DistanceRepository
-This file is just a map .
+This file is just a map.
 - It knows that Sydney to Melbourne is 877 km.
 - The other classes ask this file for the numbers.
 
