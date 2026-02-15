@@ -1,31 +1,3 @@
-### 1. CreateDeliveryRouteCommand
-This is the command that makes the routes. Input format `CreateDeliveryRoute SYD <Date> MEL` and it creates a new route ID.
-- It uses the Calculator to figure out the time.
-- It saves the route so we can find it later.
-- Example: CreateDeliveryRoute SYD 15-02-2026T08:00 MEL ADL
-
-### 2. SearchRouteCommand
-This one was kinda hard. It looks for a route between two cities.
-- If you type `SearchRoute SYD MEL`, it finds the route you made in step 1.
-- If there is no route, it says "No suitable routes found".
-
-### 3. UpdateDeliveryRouteCommand
-It assigns a truck/package to a route.
-- You need a route ID and a truck ID.
-- It checks if the truck has enough range and capacity.
-- Example: UpdateDeliveryRoute 1 1011
-
-### 4. RouteCalculator
-- It calculates how long it takes to get from City A to City B.
-- `calculateTimeline` is the main method here.
-
-### 5. DistanceRepository
-This file is just a map.
-- It knows that Sydney to Melbourne is 877 km.
-- The other classes ask this file for the numbers.
-
-----
-
 # Logistics App
 
 A Java-based logistics console application for managing delivery routes, packages, transport vehicles and scheduled stops in major Australian cities.
@@ -41,16 +13,6 @@ insert TOC when finished
 - Assign packages and trucks to delivery routes
 - Search for routes and packages
 - View information about delivery, routes, packages and trucks
-
-## Tech Stack
-
-- Java 17
-- JUnit 5
-
-## Installation??
-
-Clone the repository:
-
 
 ## Usage
 
@@ -90,15 +52,56 @@ Invalid value for starting location. Should be one of the existing locations.
 ```
 
 ### Creating a delivery route
+
+To create a delivery route, use the command "CREATEDELIVERYROUTE" followed by:
+
+- start location (3-letter abbreviation)
+- departure time (format: dd-MM-yyyyTHH:mm)
+- list of stops (at least one destination city)
+
+The system utilizes the RouteCalculator to automatically determine arrival times for subsequent stops based on distance.
+
 ```text
-insert code here
+//input
+
+CREATEDELIVERYROUTE SYD 15-02-2026T08:00 MEL ADL
+```
+
+If successful, the system creates the route and calculates the total distance.
+
+```text
+//example output
+
+Route with ID 1 was created. Total distance: 1602 km.
 ```
 
 ### Searching for a route based on package start location and destination
+To find a suitable route for a package, use the command "SEARCHROUTE" followed by the start location and the destination.
 ```text
-insert code here
+//input
+
+SEARCHROUTE SYD MEL
+```
+The system will list all existing routes that travel from the start location to the destination (ensuring the stop order is correct).
+
+```text
+//example output
+
+Route 1
+Stops: SYD (2026-02-15T08:00) -> MEL (2026-02-15T18:05) -> ADL (2026-02-16T02:25)
+Total distance: 1602
+Departure time: 2026-02-15T08:00
+Expected current stop: SYD (2026-02-15T08:00)
+Delivery weight: 0.000
 ```
 
+If no route matches the criteria, the system will inform the user.
+
+```text
+//example output
+
+No routes found for the desired start location SYD and destination PER.
+```
 ### Searching for a delivery package based on ID
 
 To search for a delivery package, use the command "SEARCHPACKAGE" followed by the package ID.
@@ -130,14 +133,41 @@ There is no package with ID 7 in the system.
 ```
 
 ### Updating a delivery route by assigning a free truck to it
+To assign a vehicle, use the command "UPDATEDELIVERYROUTE" followed by the action type ASSIGNTRUCK, the route ID, and the truck ID.
+
+The system validates that the truck exists, is currently free (status: FREE), and has sufficient max range to cover the route's total distance.
+
 ```text
-insert code here
+//input
+
+UPDATEDELIVERYROUTE ASSIGNTRUCK 1 1011
+```
+
+```text
+//example output
+
+The truck with ID 1011 has been assigned to route with ID 1.
+Truck max range: 10000km
+Route total distance: 1602km
 ```
 
 ### Updating a delivery route by assigning a package to it
 
+To assign packages, use the command "UPDATEDELIVERYROUTE" followed by the action type ASSIGNPACKAGE, the route ID, and a list of package IDs.
+
+The system checks that the route covers the package's required path and that the truck has sufficient remaining capacity (weight).
+
 ```text
-insert code here
+//input
+
+UPDATEDELIVERYROUTE ASSIGNPACKAGE 1 3 5
+```
+
+```text
+//example output
+
+Package ID 3 assigned. Arrival at ADL: 2026-02-16T02:25
+Package ID 5 assigned. Arrival at MEL: 2026-02-15T18:05
 ```
 
 ### Viewing information about all delivery packages
@@ -216,6 +246,14 @@ insert code here
 ```text
 insert code here
 ```
+
+## Technical Highlights
+
+### Route Calculation
+The application features a `RouteCalculator` component that dynamically generates timelines. It calculates the travel duration between cities based on a predefined average speed and distance, ensuring accurate arrival estimates for every stop on a route.
+
+### Distance Repository
+The `DistanceRepository` serves as the central knowledge base for Australian geography within the app. It maintains a matrix of distances between major city hubs (e.g., SYD to MEL is 877 km), allowing other components to query specific travel distances efficiently.
 
 ## File Structure
 
@@ -296,4 +334,3 @@ Logistics-App/
 - Daniel Yordanov
 - Kalina Stefanova
 - Slavi Petkov
-
