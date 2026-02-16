@@ -6,7 +6,6 @@ import com.company.oop.logistics.models.contracts.*;
 import com.company.oop.logistics.models.contracts.DeliveryPackage;
 import com.company.oop.logistics.models.enums.City;
 import com.company.oop.logistics.models.enums.PackageStatus;
-import com.company.oop.logistics.models.enums.RouteStatus;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -19,7 +18,6 @@ public class LogisticsRepositoryImpl implements LogisticsRepository {
     private final List<Route> routes;
     private final Map<Integer, AbstractVehicle> vehicleMap;
 
-//    private final List<City> cities = new ArrayList<>(Arrays.asList(City.values()));
 
     public LogisticsRepositoryImpl(){
         this.nextId = 0;
